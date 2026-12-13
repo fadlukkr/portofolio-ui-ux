@@ -1,0 +1,411 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  Layers,
+  Maximize2,
+  Play,
+  RotateCcw,
+  Smartphone,
+} from 'lucide-react';
+import FigmaEmbed from './FigmaEmbed';
+import Reveal from './Reveal';
+import { guidedScenarios, prototypeScreens } from '../data/prototypeScreens';
+import {
+  buildFigmaDesignUrl,
+  buildFigmaProtoEmbedUrl,
+  buildFigmaProtoUrl,
+  FIGMA_FILES,
+} from '../data/figmaLinks';
+
+const roleFilters = [
+  { id: 'ALL', label: 'Semua (20)' },
+  { id: 'Auth', label: 'Auth (5)' },
+  { id: 'Pembeli', label: 'Pembeli (10)' },
+  { id: 'Penjual', label: 'Penjual (5)' },
+];
+
+export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpenLightbox }) {
+  const [protoMode, setProtoMode] = useState('figma');
+  const [history, setHistory] = useState(['01']);
+  const [roleFilter, setRoleFilter] = useState('ALL');
+  const [showHotspots, setShowHotspots] = useState(true);
+  const [toastMsg, setToastMsg] = useState('');
+  const toastTimerRef = useRef(null);
+
+  const currentScreen =
+    prototypeScreens.find((s) => s.id === activeScreenId) || prototypeScreens[0];
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  const triggerToast = (msg) => {
+    if (!msg) return;
+    setToastMsg(msg);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      setToastMsg('');
+    }, 2800);
+  };
+
+  const navigateTo = (targetId, toast) => {
+    if (toast) triggerToast(toast);
+    if (!targetId || targetId === activeScreenId) return;
+    setHistory((prev) => [...prev.slice(-14), targetId]);
+    onSelectScreen(targetId);
+  };
+
+  const handleBack = () => {
+    if (history.length <= 1) return;
+    const prevId = history[history.length - 2];
+    setHistory((prev) => prev.slice(0, -1));
+    onSelectScreen(prevId);
+  };
+
+  const handleReset = () => {
+    setHistory(['01']);
+    setToastMsg('');
+    onSelectScreen('01');
+  };
+
+  const filteredScreens =
+    roleFilter === 'ALL'
+      ? prototypeScreens
+      : prototypeScreens.filter((s) => s.role === roleFilter);
+
+  const figmaProtoEmbedUrl = buildFigmaProtoEmbedUrl(FIGMA_FILES.uikit, currentScreen.figmaNodeId);
+  const figmaProtoDirectUrl = buildFigmaProtoUrl(FIGMA_FILES.uikit, currentScreen.figmaNodeId);
+  const figmaDesignDirectUrl = buildFigmaDesignUrl(FIGMA_FILES.uikit, currentScreen.figmaNodeId);
+
+  return (
+    <section id="prototype" className="section section-dark">
+      <div className="container">
+        <Reveal>
+          <div className="section-header" style={{ marginBottom: '2.25rem' }}>
+            <h2 className="section-title">4. Prototype</h2>
+            <p className="section-subtitle">
+              Terhubung langsung ke 20 layar hi-fi beresolusi 440×956 pada file Figma{' '}
+              <span className="text-highlight">UI-Kit-Design-Kopi-Link</span>. Pilih{' '}
+              <strong>Figma Live Prototype</strong> atau beralih ke <strong>Simulasi Lokal</strong> kapan saja.
+            </p>
+          </div>
+        </Reveal>
+
+        {/* Top Mode Switcher */}
+        <Reveal>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2rem' }}>
+            <div className="tab-bar tab-bar-dark" style={{ marginBottom: 0 }}>
+              <button
+                type="button"
+                className={`tab-btn ${protoMode === 'figma' ? 'active' : ''}`}
+                onClick={() => setProtoMode('figma')}
+              >
+                <Play size={15} /> Figma Live Prototype
+              </button>
+              <button
+                type="button"
+                className={`tab-btn ${protoMode === 'local' ? 'active' : ''}`}
+                onClick={() => setProtoMode('local')}
+              >
+                <Smartphone size={15} /> Simulasi Lokal (Hotspot 20 Layar)
+              </button>
+            </div>
+          </div>
+        </Reveal>
+
+        {protoMode === 'figma' ? (
+          <Reveal>
+            <div>
+              <FigmaEmbed
+                embedUrl={figmaProtoEmbedUrl}
+                directUrl={figmaProtoDirectUrl}
+                title={`Layar ${currentScreen.id} · ${currentScreen.title} (${currentScreen.role})`}
+                subtitle={currentScreen.description}
+                dark
+                badgeLabel="Figma Prototype"
+                height={null}
+                viewportClassName="figma-proto-viewport"
+              />
+
+              {/* Active Screen Rationale + Guided Scenarios */}
+              <div className="proto-panel" style={{ marginTop: '1.75rem' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '1rem',
+                    marginBottom: '1rem',
+                  }}
+                >
+                  <div>
+                    <span className="badge badge-caramel" style={{ marginBottom: '0.45rem' }}>
+                      <Smartphone size={14} /> Node Figma Aktif: {currentScreen.figmaNodeId} · Mode {currentScreen.role}
+                    </span>
+                    <div style={{ fontSize: '0.94rem', color: '#FDE8B0' }}>
+                      <strong>Alasan Desain:</strong> {currentScreen.designDecision}
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+                    <a
+                      href={figmaProtoDirectUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary btn-sm"
+                    >
+                      Buka di Figma (Full Screen) <ExternalLink size={15} />
+                    </a>
+                    <a
+                      href={figmaDesignDirectUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-glass btn-sm"
+                    >
+                      <Layers size={15} /> Buka File Desain di Figma
+                    </a>
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(253,232,176,0.14)' }}>
+                  {guidedScenarios.map((scenario) => (
+                    <div key={scenario.id}>
+                      <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'rgba(255,255,255,0.86)' }}>
+                        {scenario.label}
+                      </div>
+                      <div className="proto-step-list">
+                        {scenario.steps.map((stepId) => {
+                          const target = prototypeScreens.find((s) => s.id === stepId);
+                          if (!target) return null;
+                          return (
+                            <button
+                              key={stepId}
+                              type="button"
+                              className={`proto-step-chip ${activeScreenId === stepId ? 'active' : ''}`}
+                              onClick={() => navigateTo(stepId)}
+                            >
+                              {target.id} {target.title}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        ) : (
+          <Reveal>
+            <div className="proto-stage">
+              {/* Left: Interactive Smartphone Frame */}
+              <div className="phone-stage-col">
+                <div className="phone-device">
+                  <div className="phone-viewport">
+                    <img
+                      key={currentScreen.id}
+                      src={currentScreen.image}
+                      alt={`${currentScreen.id} - ${currentScreen.title}`}
+                      className="phone-screen-img"
+                    />
+
+                    {currentScreen.hotspots.map((spot, idx) => (
+                      <button
+                        key={`${currentScreen.id}-${idx}`}
+                        type="button"
+                        className={`hotspot-btn ${showHotspots ? 'highlighted' : ''}`}
+                        style={{
+                          left: `${spot.x}%`,
+                          top: `${spot.y}%`,
+                          width: `${spot.w}%`,
+                          height: `${spot.h}%`,
+                        }}
+                        title={spot.label}
+                        aria-label={spot.label}
+                        onClick={() => navigateTo(spot.target, spot.toast)}
+                      />
+                    ))}
+
+                    {toastMsg && (
+                      <div className="phone-toast" role="status">
+                        {toastMsg}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', justifyContent: 'center', marginTop: '1.25rem' }}>
+                  <button
+                    type="button"
+                    className="btn btn-glass btn-sm"
+                    onClick={handleBack}
+                    disabled={history.length <= 1}
+                    style={{ opacity: history.length <= 1 ? 0.45 : 1 }}
+                  >
+                    <ArrowLeft size={15} /> Kembali
+                  </button>
+                  <button type="button" className="btn btn-glass btn-sm" onClick={handleReset}>
+                    <RotateCcw size={15} /> Reset (01)
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-glass btn-sm"
+                    onClick={() => setShowHotspots((prev) => !prev)}
+                  >
+                    {showHotspots ? <EyeOff size={15} /> : <Eye size={15} />}
+                    {showHotspots ? 'Sembunyikan Hotspot' : 'Sorot Area Klik'}
+                  </button>
+                </div>
+              </div>
+
+              {/* Right: Screen Details, Guided Scenarios & Action */}
+              <div className="proto-panel">
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.75rem',
+                    marginBottom: '1rem',
+                  }}
+                >
+                  <span className="badge badge-caramel">
+                    <Smartphone size={14} /> Layar {currentScreen.id} / 20 · Mode {currentScreen.role}
+                  </span>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <a
+                      href={figmaProtoDirectUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-glass btn-sm"
+                    >
+                      Buka di Figma <ExternalLink size={14} />
+                    </a>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() =>
+                        onOpenLightbox(
+                          prototypeScreens.map((s) => ({
+                            src: s.image,
+                            title: `${s.id} · ${s.title} (${s.role})`,
+                            caption: s.description,
+                          })),
+                          prototypeScreens.findIndex((s) => s.id === currentScreen.id),
+                        )
+                      }
+                    >
+                      <Maximize2 size={15} /> Perbesar Layar
+                    </button>
+                  </div>
+                </div>
+
+                <h3 style={{ fontSize: '1.75rem', color: '#FFFFFF', marginBottom: '0.65rem' }}>
+                  {currentScreen.title}
+                </h3>
+                <p style={{ color: 'rgba(255,255,255,0.82)', marginBottom: '1.15rem', fontSize: '0.98rem' }}>
+                  {currentScreen.description}
+                </p>
+
+                <div
+                  style={{
+                    background: 'rgba(232, 169, 42, 0.12)',
+                    border: '1px solid rgba(232, 169, 42, 0.3)',
+                    borderRadius: '14px',
+                    padding: '0.95rem 1.1rem',
+                    marginBottom: '1.5rem',
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: '0.78rem',
+                      fontWeight: 800,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.07em',
+                      color: '#E8A92A',
+                      marginBottom: '0.25rem',
+                    }}
+                  >
+                    Alasan Keputusan Desain
+                  </div>
+                  <p style={{ fontSize: '0.9rem', color: '#FDE8B0' }}>{currentScreen.designDecision}</p>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+                  {guidedScenarios.map((scenario) => (
+                    <div key={scenario.id}>
+                      <div style={{ fontSize: '0.86rem', fontWeight: 700, color: 'rgba(255,255,255,0.86)' }}>
+                        {scenario.label}
+                      </div>
+                      <div className="proto-step-list">
+                        {scenario.steps.map((stepId) => {
+                          const target = prototypeScreens.find((s) => s.id === stepId);
+                          if (!target) return null;
+                          return (
+                            <button
+                              key={stepId}
+                              type="button"
+                              className={`proto-step-chip ${activeScreenId === stepId ? 'active' : ''}`}
+                              onClick={() => navigateTo(stepId)}
+                            >
+                              {target.id} {target.title}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        )}
+
+        {/* Bottom 20-Screen Quick Switcher Strip */}
+        <Reveal delay={100}>
+          <div style={{ marginTop: '3rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+              <h3 style={{ fontSize: '1.25rem', color: '#FFFFFF' }}>Galeri Seluruh 20 Layar (Sinkron Node Figma)</h3>
+              <div className="tab-bar tab-bar-dark" style={{ marginBottom: 0 }}>
+                {roleFilters.map((rf) => (
+                  <button
+                    key={rf.id}
+                    type="button"
+                    className={`tab-btn ${roleFilter === rf.id ? 'active' : ''}`}
+                    onClick={() => setRoleFilter(rf.id)}
+                  >
+                    {rf.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="proto-thumb-strip">
+              {filteredScreens.map((screen) => (
+                <button
+                  key={screen.id}
+                  type="button"
+                  className={`proto-thumb-btn ${activeScreenId === screen.id ? 'active' : ''}`}
+                  onClick={() => navigateTo(screen.id)}
+                >
+                  <img src={screen.image} alt={`${screen.id} ${screen.title}`} loading="lazy" />
+                  <span className="proto-thumb-title">
+                    {screen.id} · {screen.title}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
