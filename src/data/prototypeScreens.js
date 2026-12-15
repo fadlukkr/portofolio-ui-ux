@@ -17,12 +17,32 @@ const penjualNavbar = [
 
 const rawPrototypeScreens = [
   {
-    id: '01',
+    id: '00',
     title: 'Splash Screen',
     role: 'Auth',
+    image: '/assets/prototype/00-splash-screen.svg',
+    description:
+      'Layar splash pembuka terbaru (Splash_Screen_Kopi_Link 1) menampilkan riak radar lokasi, pin penjual aktif/terpilih/tutup, logo Kopi Link, dan tagline sebelum masuk ke halaman onboarding.',
+    designDecision:
+      'Memberikan pengenalan identitas merek dan metafora radar lokasi kopi keliling secara instan saat aplikasi dibuka sebelum pengguna memilih Masuk atau Daftar.',
+    hotspots: [
+      {
+        x: 0,
+        y: 0,
+        w: 100,
+        h: 100,
+        target: '01',
+        label: 'Ketuk layar untuk lanjut ke Onboarding (01)',
+      },
+    ],
+  },
+  {
+    id: '01',
+    title: 'Onboarding & Mulai',
+    role: 'Auth',
     image: '/assets/prototype/01-splash.png',
-    description: 'Layar pembuka yang langsung memperkenalkan konsep peta pin kopi keliling di Kota Madiun dan menyediakan dua aksi utama.',
-    designDecision: 'Menggunakan peta bergaya lembut sebagai latar visual agar pengguna langsung paham fungsi aplikasi sejak detik pertama.',
+    description: 'Layar pengenalan yang menampilkan ilustrasi peta pin kopi keliling di Kota Madiun dan menyediakan dua aksi utama (Masuk atau Daftar).',
+    designDecision: 'Menggunakan peta bergaya lembut sebagai latar visual agar pengguna langsung paham fungsi aplikasi sebelum login.',
     hotspots: [
       { x: 6, y: 81, w: 88, h: 6.2, target: '02', label: 'Tombol Masuk (ke Login Pembeli)' },
       { x: 6, y: 88.5, w: 88, h: 6.2, target: '04', label: 'Tombol Daftar dulu (ke Registrasi)' },
@@ -385,18 +405,18 @@ const rawPrototypeScreens = [
 
 export const prototypeScreens = rawPrototypeScreens.map((screen) => ({
   ...screen,
-  figmaNodeId: prototypeNodeIds[screen.id] || '25-3030',
+  figmaNodeId: prototypeNodeIds[screen.id] || '147-2',
 }));
 
 export const guidedScenarios = [
   {
     id: 'pembeli',
     label: 'Skenario Utama Pembeli (Cari Lapak → Rute → Check-in)',
-    steps: ['01', '02', '06', '07', '08', '10', '11', '15', '09'],
+    steps: ['00', '01', '02', '06', '07', '08', '10', '11', '15', '09'],
   },
   {
     id: 'penjual',
     label: 'Alur Penjual (Status Lapak → Menu → Jadwal → Komunitas)',
-    steps: ['01', '03', '16', '17', '18', '19', '20'],
+    steps: ['00', '01', '03', '16', '17', '18', '19', '20'],
   },
 ];

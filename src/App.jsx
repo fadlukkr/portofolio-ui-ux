@@ -11,7 +11,7 @@ import CreatorFooterSection from './components/CreatorFooterSection';
 import LightboxModal from './components/LightboxModal';
 
 export default function App() {
-  const [activeProtoScreen, setActiveProtoScreen] = useState('01');
+  const [activeProtoScreen, setActiveProtoScreen] = useState('00');
   const [lightboxItems, setLightboxItems] = useState([]);
   const [lightboxIndex, setLightboxIndex] = useState(null);
 

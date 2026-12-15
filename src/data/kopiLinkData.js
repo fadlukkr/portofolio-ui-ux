@@ -9,7 +9,7 @@ export const projectMeta = {
   cards: [
     {
       label: 'Metode & Ruang Lingkup',
-      value: 'Design Thinking · 20 Layar Mobile',
+      value: 'Design Thinking · 21 Layar Mobile',
       bg: '#F3ECE4',
       color: '#8A5530',
       icon: 'compass',

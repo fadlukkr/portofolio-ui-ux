@@ -21,15 +21,15 @@ import {
 } from '../data/figmaLinks';
 
 const roleFilters = [
-  { id: 'ALL', label: 'Semua (20)' },
-  { id: 'Auth', label: 'Auth (5)' },
+  { id: 'ALL', label: 'Semua (21)' },
+  { id: 'Auth', label: 'Auth (6)' },
   { id: 'Pembeli', label: 'Pembeli (10)' },
   { id: 'Penjual', label: 'Penjual (5)' },
 ];
 
 export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpenLightbox }) {
   const [protoMode, setProtoMode] = useState('figma');
-  const [history, setHistory] = useState(['01']);
+  const [history, setHistory] = useState(['00']);
   const [roleFilter, setRoleFilter] = useState('ALL');
   const [showHotspots, setShowHotspots] = useState(true);
   const [toastMsg, setToastMsg] = useState('');
@@ -37,6 +37,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
 
   const currentScreen =
     prototypeScreens.find((s) => s.id === activeScreenId) || prototypeScreens[0];
+  const currentScreenIndex = prototypeScreens.findIndex((s) => s.id === currentScreen.id);
 
   useEffect(() => {
     return () => {
@@ -68,9 +69,9 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
   };
 
   const handleReset = () => {
-    setHistory(['01']);
+    setHistory(['00']);
     setToastMsg('');
-    onSelectScreen('01');
+    onSelectScreen('00');
   };
 
   const filteredScreens =
@@ -89,9 +90,10 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
           <div className="section-header" style={{ marginBottom: '2.25rem' }}>
             <h2 className="section-title">4. Prototype</h2>
             <p className="section-subtitle">
-              Terhubung langsung ke 20 layar hi-fi beresolusi 440×956 pada file Figma{' '}
-              <span className="text-highlight">UI-Kit-Design-Kopi-Link</span>. Pilih{' '}
-              <strong>Figma Live Prototype</strong> atau beralih ke <strong>Simulasi Lokal</strong> kapan saja.
+              Terhubung langsung ke 21 layar hi-fi beresolusi 440×956 pada file Figma{' '}
+              <span className="text-highlight">UI-Kit-Design-Kopi-Link</span> dimulai dari Splash Screen terbaru
+              (node 147-2). Pilih <strong>Figma Live Prototype</strong> atau beralih ke{' '}
+              <strong>Simulasi Lokal</strong> kapan saja.
             </p>
           </div>
         </Reveal>
@@ -112,7 +114,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                 className={`tab-btn ${protoMode === 'local' ? 'active' : ''}`}
                 onClick={() => setProtoMode('local')}
               >
-                <Smartphone size={15} /> Simulasi Lokal (Hotspot 20 Layar)
+                <Smartphone size={15} /> Simulasi Lokal (Hotspot 21 Layar)
               </button>
             </div>
           </div>
@@ -251,7 +253,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                     <ArrowLeft size={15} /> Kembali
                   </button>
                   <button type="button" className="btn btn-glass btn-sm" onClick={handleReset}>
-                    <RotateCcw size={15} /> Reset (01)
+                    <RotateCcw size={15} /> Reset (00)
                   </button>
                   <button
                     type="button"
@@ -277,7 +279,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                   }}
                 >
                   <span className="badge badge-caramel">
-                    <Smartphone size={14} /> Layar {currentScreen.id} / 20 · Mode {currentScreen.role}
+                    <Smartphone size={14} /> Layar {currentScreenIndex + 1} / 21 · Mode {currentScreen.role}
                   </span>
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -373,7 +375,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
         <Reveal delay={100}>
           <div style={{ marginTop: '3rem' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-              <h3 style={{ fontSize: '1.25rem', color: '#FFFFFF' }}>Galeri Seluruh 20 Layar (Sinkron Node Figma)</h3>
+              <h3 style={{ fontSize: '1.25rem', color: '#FFFFFF' }}>Galeri Seluruh 21 Layar (Sinkron Node Figma)</h3>
               <div className="tab-bar tab-bar-dark" style={{ marginBottom: 0 }}>
                 {roleFilters.map((rf) => (
                   <button

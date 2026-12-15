@@ -12,7 +12,7 @@ export const FIGMA_FILES = {
   uikit: {
     key: 'LgE8nOFTXLCg2OnhcBbaxh',
     slug: 'UI-Kit-Design-Kopi-Link',
-    title: 'UI-Kit-Design-Kopi-Link (UI Kit & 20 Layar Hi-Fi)',
+    title: 'UI-Kit-Design-Kopi-Link (UI Kit & 21 Layar Hi-Fi)',
   },
 };
 
@@ -24,12 +24,12 @@ export function buildFigmaDesignEmbedUrl(file, nodeId = '0-1') {
   return `https://embed.figma.com/design/${file.key}/${file.slug}?node-id=${nodeId}&embed-host=share`;
 }
 
-export function buildFigmaProtoUrl(file, nodeId = '25-3030') {
-  return `https://www.figma.com/proto/${file.key}/${file.slug}?node-id=${nodeId}&page-id=0%3A1&scaling=scale-down&content-scaling=fixed`;
+export function buildFigmaProtoUrl(file, nodeId = '147-2') {
+  return `https://www.figma.com/proto/${file.key}/${file.slug}?node-id=${nodeId}&starting-point-node-id=147%3A2&page-id=0%3A1&scaling=scale-down&content-scaling=fixed`;
 }
 
-export function buildFigmaProtoEmbedUrl(file, nodeId = '25-3030') {
-  return `https://embed.figma.com/proto/${file.key}/${file.slug}?node-id=${nodeId}&page-id=0%3A1&scaling=scale-down&content-scaling=fixed&embed-host=share`;
+export function buildFigmaProtoEmbedUrl(file, nodeId = '147-2') {
+  return `https://embed.figma.com/proto/${file.key}/${file.slug}?node-id=${nodeId}&starting-point-node-id=147%3A2&page-id=0%3A1&scaling=scale-down&content-scaling=fixed&embed-host=share`;
 }
 
 export const empathizeFigmaBoards = [
@@ -231,15 +231,16 @@ export const uiKitFigmaBoards = [
   },
   {
     id: 'ui-kit-canvas',
-    label: 'Kanvas 20 Layar (Page 1)',
+    label: 'Kanvas 21 Layar (Page 1)',
     nodeId: '0-1',
     file: FIGMA_FILES.uikit,
-    title: 'Kanvas Penuh UI Kit & 20 Layar Hi-Fi',
-    subtitle: 'Tampilan keseluruhan UI Kit bersama 20 layar Pembeli & Penjual.',
+    title: 'Kanvas Penuh UI Kit & 21 Layar Hi-Fi',
+    subtitle: 'Tampilan keseluruhan UI Kit bersama 21 layar Pembeli & Penjual.',
   },
 ];
 
 export const prototypeNodeIds = {
+  '00': '147-2',
   '01': '25-3030',
   '02': '25-3068',
   '03': '25-3114',

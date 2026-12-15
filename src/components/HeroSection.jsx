@@ -5,7 +5,7 @@ import { projectMeta } from '../data/kopiLinkData';
 import { buildFigmaDesignUrl, FIGMA_FILES } from '../data/figmaLinks';
 
 const heroMockups = [
-  { id: '01', src: '/assets/prototype/01-splash.png', label: '01 · Splash', offset: false },
+  { id: '00', src: '/assets/prototype/00-splash-screen.svg', label: '00 · Splash Screen', offset: false },
   { id: '06', src: '/assets/prototype/06-beranda-pembeli.png', label: '06 · Beranda Pembeli', offset: true },
   { id: '08', src: '/assets/prototype/08-detail-lapak.png', label: '08 · Detail Lapak', offset: true },
   { id: '16', src: '/assets/prototype/16-beranda-penjual.png', label: '16 · Beranda Penjual', offset: false },
@@ -55,7 +55,7 @@ export default function HeroSection({ onSelectScreen }) {
 
           <div className="hero-actions">
             <a href="#prototype" className="btn btn-primary">
-              <Play size={18} /> Coba Prototype (20 Layar)
+              <Play size={18} /> Coba Prototype (21 Layar)
             </a>
             <a
               href={buildFigmaDesignUrl(FIGMA_FILES.uikit, '0-1')}
