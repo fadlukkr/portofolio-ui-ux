@@ -24,10 +24,10 @@ import {
 } from '../data/figmaLinks';
 
 const roleFilters = [
-  { id: 'ALL', label: 'Semua (21)' },
-  { id: 'Auth', label: 'Auth (6)' },
-  { id: 'Pembeli', label: 'Pembeli (10)' },
-  { id: 'Penjual', label: 'Penjual (5)' },
+  { id: 'ALL', label: 'Semua (33)' },
+  { id: 'Auth', label: 'Auth (7)' },
+  { id: 'Pembeli', label: 'Pembeli (15)' },
+  { id: 'Penjual', label: 'Penjual (11)' },
 ];
 
 export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpenLightbox }) {
@@ -93,8 +93,8 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
           <div className="section-header" style={{ marginBottom: '2.25rem' }}>
             <h2 className="section-title">4. Prototype</h2>
             <p className="section-subtitle">
-              21 layar interaktif beresolusi 440×956 yang mengikuti token{' '}
-              <span className="text-highlight">UI Kit Kopi Link</span> tanpa mengubah alur pengguna. Coba mode{' '}
+              33 layar interaktif beresolusi 440×956 (273 interaksi prototype Figma) yang mengikuti token{' '}
+              <span className="text-highlight">UI Kit Kopi Link</span> lengkap dengan layar lanjutan IA &amp; HMW. Coba mode{' '}
               <strong>UI Redesign Interaktif</strong>, <strong>Figma Live Prototype</strong>, maupun{' '}
               <strong>PNG Asli Figma</strong>.
             </p>
@@ -110,7 +110,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                 className={`tab-btn ${protoMode === 'redesign' ? 'active' : ''}`}
                 onClick={() => setProtoMode('redesign')}
               >
-                <Sparkles size={15} /> UI Redesign Interaktif (21 Layar)
+                <Sparkles size={15} /> UI Redesign Interaktif (33 Layar)
               </button>
               <button
                 type="button"
@@ -317,7 +317,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                   }}
                 >
                   <span className="badge badge-caramel">
-                    <Smartphone size={14} /> Layar {currentScreenIndex + 1} / 21 · Mode {currentScreen.role}
+                    <Smartphone size={14} /> Layar {currentScreenIndex + 1} / {prototypeScreens.length} · Mode {currentScreen.role}
                   </span>
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -391,9 +391,9 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                       color: '#E3F2E8',
                     }}
                   >
-                    <strong>UI Redesign Aktif:</strong> Semua tombol, form input, switch notifikasi, status Buka/Tutup/Pindah,
-                    check-in, dan tambah menu bekerja nyata sesuai palet UI Kit Kopi Link &amp; perbaikan layout audit
-                    (termasuk field Nama lapak di Layar 05 &amp; badge BARU di Layar 08).
+                    <strong>UI Redesign Aktif (33 Layar · 273 Interaksi):</strong> Semua tombol, navbar Pembeli/Penjual,
+                    form input, switch notifikasi, QRIS, status Buka/Tutup/Pindah, katalog menu, dan promo lapak bekerja nyata
+                    sesuai palet &amp; gaya UI Kit Kopi Link terbaru di Figma.
                   </div>
                 )}
 
@@ -431,7 +431,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
         <Reveal delay={100}>
           <div style={{ marginTop: '3rem' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-              <h3 style={{ fontSize: '1.25rem', color: '#FFFFFF' }}>Galeri Seluruh 21 Layar (Sinkron Node Figma)</h3>
+              <h3 style={{ fontSize: '1.25rem', color: '#FFFFFF' }}>Galeri Seluruh 33 Layar (Sinkron Node Figma)</h3>
               <div className="tab-bar tab-bar-dark" style={{ marginBottom: 0 }}>
                 {roleFilters.map((rf) => (
                   <button

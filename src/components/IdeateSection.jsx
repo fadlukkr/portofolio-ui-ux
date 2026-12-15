@@ -350,7 +350,7 @@ export default function IdeateSection({ onOpenLightbox }) {
             <div className="artifact-heading">
               <div>
                 <span className="card-eyebrow">Artefak 4 · Struktur Navigasi</span>
-                <h3>Information Architecture (20 Layar Inti &amp; Batas Lingkup)</h3>
+                <h3>Information Architecture (20 Layar Inti → 33 Layar Lengkap)</h3>
               </div>
               <div className="tab-bar" style={{ marginBottom: 0 }}>
                 <button
@@ -407,8 +407,8 @@ export default function IdeateSection({ onOpenLightbox }) {
                   >
                     <p style={{ fontSize: '0.92rem', color: '#5C534D', flex: '1 1 420px' }}>
                       Diagram IA memetakan pemisahan navigasi <strong>4 tab Pembeli</strong> dan{' '}
-                      <strong>5 tab Penjual</strong>, menyoroti alur skenario utama serta mendokumentasikan layar sekunder
-                      sebagai batasan lingkup prototipe.
+                      <strong>5 tab Penjual</strong> dari 20 layar inti, yang pada versi Figma terbaru sudah dilengkapi
+                      seluruh layar sekunder dan fitur HMW menjadi <strong>33 layar hi-fi terhubung penuh</strong>.
                     </p>
                     <a
                       href={buildFigmaDesignUrl(FIGMA_FILES.uikit, '0-1')}
@@ -439,7 +439,7 @@ export default function IdeateSection({ onOpenLightbox }) {
             <div className="artifact-heading">
               <div>
                 <span className="card-eyebrow">Artefak 5 · Sistem Desain (Live Figma)</span>
-                <h3>UI Kit &amp; Design System (Mobile 440×956 · 20 Layar)</h3>
+                <h3>UI Kit &amp; Design System (Mobile 440×956 · 33 Layar)</h3>
               </div>
               <button
                 type="button"
@@ -533,12 +533,12 @@ export default function IdeateSection({ onOpenLightbox }) {
 
                   <p style={{ fontSize: '0.88rem', color: '#5C534D', marginTop: '1rem' }}>
                     Terhubung langsung ke frame <code>Koplink-Main 1</code> pada file Figma{' '}
-                    <strong>UI-Kit-Design-Kopi-Link</strong> (Mobile 440×956 · 20 layar).
+                    <strong>UI-Kit-Design-Kopi-Link</strong> (Mobile 440×956 · 33 layar · 273 interaksi prototype).
                   </p>
                 </div>
               </div>
 
-              <div className="tab-bar" aria-label="Pilih tampilan UI Kit atau Kanvas 20 Layar di Figma">
+              <div className="tab-bar" aria-label="Pilih tampilan UI Kit atau Kanvas 33 Layar di Figma">
                 {uiKitFigmaBoards.map((board) => (
                   <button
                     key={board.id}

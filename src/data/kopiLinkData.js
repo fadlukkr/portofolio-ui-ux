@@ -9,7 +9,7 @@ export const projectMeta = {
   cards: [
     {
       label: 'Metode & Ruang Lingkup',
-      value: 'Design Thinking · 21 Layar Mobile',
+      value: 'Design Thinking · 33 Layar Mobile',
       bg: '#F3ECE4',
       color: '#8A5530',
       icon: 'compass',
@@ -642,7 +642,7 @@ export const testingData = {
   methods: [
     {
       label: 'Jenis Evaluasi',
-      value: 'Audit Desain Internal (20 Layar & UI Kit) + Skenario Moderated Usability Testing (UT) & Kuesioner SUS',
+      value: 'Audit Desain & Grafik Prototype (33 Layar · 273 Interaksi Figma) + Skenario Moderated Usability Testing (UT) & SUS',
     },
     {
       label: 'Target Responden UT',
@@ -650,32 +650,32 @@ export const testingData = {
     },
     {
       label: 'Fokus Pengujian',
-      value: 'Alur utama penemuan lapak hingga check-in lokasi serta alur pengelolaan status & menu penjual',
+      value: 'Alur lengkap Pembeli (pencarian, QRIS, rute, check-in, riwayat) & Penjual (ubah lokasi, katalog, jadwal, komunitas, promo)',
     },
   ],
   taskScenarios: [
     {
       id: 'T1',
       role: 'Pembeli',
-      task: 'Masuk sebagai Pembeli dan menemukan lapak aktif di sekitar lewat Peta Penuh',
-      route: '01 → 02 → 06 → 07 → 08',
-      successMetric: 'Pengguna mengenali arti warna pin (Buka/Terpilih/Tutup) & membuka detail lapak.',
+      task: 'Masuk sebagai Pembeli, cari semua lapak/filter QRIS, dan temukan lapak aktif di Peta Penuh',
+      route: '00 → 01 → 02 → 06 → 27 → 07 → 08',
+      successMetric: 'Pengguna mengenali warna pin (Buka/Terpilih/Tutup), memakai filter chip, & membuka detail lapak.',
       status: 'Audit Lolos · Siap Uji Lapangan',
     },
     {
       id: 'T2',
       role: 'Pembeli',
-      task: 'Memeriksa katalog menu, harga, rasa, catatan uang kembalian, dan jadwal mingguan',
-      route: '08 → 10 → 08',
-      successMetric: 'Pengguna melihat badge "Baru", deskripsi rasa, catatan 100rb, serta jadwal hari ini.',
+      task: 'Memeriksa katalog menu, info pembayaran QRIS/kembalian, dan jadwal mingguan',
+      route: '08 → 28 / 10 → 08',
+      successMetric: 'Pengguna melihat badge "Baru", QRIS statis lapak, catatan uang pas 100rb, & jadwal hari ini.',
       status: 'Audit Lolos · Siap Uji Lapangan',
     },
     {
       id: 'T3',
       role: 'Pembeli',
-      task: 'Melihat estimasi rute jalan kaki lalu melakukan konfirmasi Check-in lokasi',
-      route: '08 → 11 → 15 → 08',
-      successMetric: 'Pengguna menekan "Rute", melihat estimasi 777 m (10 mnt), dan mengirim konfirmasi "Ya, masih".',
+      task: 'Melihat estimasi rute jalan kaki lalu melakukan konfirmasi Check-in & cek riwayat profil',
+      route: '08 → 11 → 15 → 14 → 22 / 23 / 24',
+      successMetric: 'Pengguna menekan "Rute" (777 m · 10 mnt), mengirim "Ya, masih", & meninjau riwayat profil.',
       status: 'Audit Lolos · Siap Uji Lapangan',
     },
     {
@@ -689,17 +689,17 @@ export const testingData = {
     {
       id: 'T5',
       role: 'Penjual',
-      task: 'Mengubah status lapak (Buka/Tutup/Pindah), menambah menu baru, dan atur jadwal',
-      route: '03 → 16 → 17 → 18 → 19',
-      successMetric: 'Penjual mengubah status dalam 1 ketukan, mengunggah menu berlabel rasa, & menyimpan jadwal.',
+      task: 'Mengubah status & lokasi mangkal, kelola katalog menu, jadwal, forum diskusi, & bagikan poster promo',
+      route: '03 → 16 → 25 → 17 → 31 → 18 → 19 → 29 → 20 → 32',
+      successMetric: 'Seluruh 5 tab navbar penjual & 6 layar sekunder/HMW berjalan tanpa tautan buntu.',
       status: 'Audit Lolos · Siap Uji Lapangan',
     },
   ],
   auditFindings: [
     {
-      question: 'Mengapa dilakukan audit lintas 20 layar sebelum sesi Usability Testing lapangan?',
+      question: 'Mengapa dilakukan audit lintas 33 layar & 273 interaksi prototype sebelum uji lapangan?',
       answer:
-        'Audit awal menemukan 836 selisih warna tipis dari token UI Kit serta inkonsistensi rating, jarak, dan jumlah ulasan antar layar (misalnya More Coffee tertulis 5,0 di Beranda namun 4,7 di Detail Lapak). Penyeragaman data mencegah peserta uji bingung akibat angka yang saling bertentangan.',
+        'Audit awal menemukan 836 selisih warna tipis, inkonsistensi rating antar layar, serta beberapa tombol navbar/kembali yang area sentuhnya hanya menempel di ikon vektor kecil. Seluruh isu tersebut telah diseragamkan agar peserta uji tidak terkendala teknis navigasi.',
     },
     {
       question: 'Bagaimana penanganan privasi data pada artefak riset dan antarmuka prototipe?',
@@ -709,41 +709,41 @@ export const testingData = {
   ],
   beforeAfterImprovements: [
     {
-      title: '1. Konsistensi Token Warna & Tipografi UI Kit (Selesai di Versi Terbaru)',
+      title: '1. Konsistensi Token Warna & Tipografi UI Kit (Selesai)',
       before:
-        'Terdapat 836 variasi warna yang meleset tipis dari palet resmi serta keterangan ukuran layar UI Kit masih tertulis "390×844 · 16 layar".',
+        'Terdapat 836 variasi warna meleset tipis serta spesifikasi UI Kit masih tertulis "390×844 · 16 layar".',
       after:
-        'Diseragamkan ke palet Espresso/Caramel/Neutral UI Kit dan spesifikasi UI Kit terbaru diperbarui ke Mobile 440×956 · 20 layar.',
+        'Diseragamkan ke 29 Color Styles & 4 Elevation Styles UI Kit Kopi Link terbaru pada resolusi Mobile 440×956.',
     },
     {
-      title: '2. Penyeragaman Data Lapak Lintas Layar (Selesai di Versi Terbaru)',
+      title: '2. Penyeragaman Data & 9 Poin Polish Layout Figma (Selesai)',
       before:
-        'More Coffee bernilai 5,0 di layar 06/07/12 namun 4,7 di layar 08/09/11; Aruna Coffee berbeda rating antara 4,9, 4,8, dan 4,7; nama akun pada layar 09 tampak pribadi.',
+        'Rating lapak tidak sinkron (5,0 vs 4,7), badge "BARU" Layar 08 menempel di judul, serta field Nama lapak belum ada di Layar 05.',
       after:
-        'Seluruh data diseragamkan (More Coffee 4,9 · 777 m, Aruna Coffee 4,8 · 210 ulasan · #2, Teman Coffee 4,7) dan nama pengguna disamarkan.',
+        'Seluruh data diseragamkan (More Coffee 4,9 · 777 m, Aruna Coffee 4,8 · #2, Teman Coffee 4,7), field Nama lapak terpasang di Layar 05, & seluruh 9 polish layout tuntas.',
     },
     {
-      title: '3. Backlog Polish Layout Berikutnya (Usulan Iterasi Figma)',
+      title: '3. Ekspansi 12 Layar IA/HMW & Audit 273 Interaksi Navbar (Selesai)',
       before:
-        'Dari panduan perbaikan Figma: badge "BARU" di Layar 08 masih menempel di kanan judul "Es Kopi Aren", teks judul & bintang di Layar 11 berdekatan, kolom "Nama lapak" di Layar 05 perlu ditambahkan, dan jarak kapsul filter di Layar 07 perlu dirapikan.',
+        'Prototipe masih terbatas di 21 layar tanpa layar Lupa Password, Edit Profil, Riwayat, QRIS, Pengaturan, Poster Promo, dan tab navbar sub-layar belum tersambung penuh.',
       after:
-        'Seluruh 9 poin cacat minor layout tersebut sudah terdokumentasi koordinatnya di Panduan Perbaikan Figma UI Kit untuk iterasi berikutnya sebelum uji coba lapangan.',
+        'Bertambah menjadi 33 layar hi-fi (21–32), hotspot navbar penuh di 26 layar navbar, serta 273 interaksi prototype lolos audit graf 100% (33/33 layar terjangkau dari Flow 1, 0 broken link).',
     },
   ],
   conclusion: {
     summary:
-      'Perancangan Kopi Link menghasilkan ekosistem prototipe 20 layar yang menyatukan kebutuhan dua sisi pasar kopi keliling di Kota Madiun: kejelasan lokasi real-time bagi pembeli dan kemudahan publikasi menu/jadwal bagi penjual.',
+      'Perancangan Kopi Link menghasilkan ekosistem prototipe lengkap 33 layar (273 interaksi Figma) yang menyatukan dua sisi pasar kopi keliling di Kota Madiun: penemuan lokasi/QRIS real-time bagi pembeli serta manajemen lokasi, katalog, komunitas, dan promosi bagi penjual.',
     changedDecision: {
       title: 'Satu Keputusan Desain yang Berubah Selama Proses',
       before:
         'Pada Sketsa 3 awal, kontrol penjual (status Buka/Tutup/Pindah, tambah menu, dan jadwal) sempat diletakkan tercampur bersama daftar lapak pembeli dalam satu aplikasi navigasi yang sama.',
       after:
-        'Pada arsitektur final (IA & 20 layar hi-fi), peran dipisahkan langsung sejak layar Autentikasi: Pembeli mendapatkan 4 tab (Beranda, Favorit, Peringkat, Profil), sedangkan Penjual mendapatkan 5 tab khusus (Beranda, Menu, Jadwal, Komunitas, Profil) agar kognisi tiap pengguna tetap fokus.',
+        'Pada arsitektur final 33 layar hi-fi, peran dipisahkan langsung sejak layar Autentikasi: Pembeli mendapatkan 4 tab (Beranda, Favorit, Peringkat, Profil), sedangkan Penjual mendapatkan 5 tab khusus (Beranda, Menu, Jadwal, Komunitas, Profil) agar kognisi tiap pengguna tetap fokus.',
     },
     nextSteps: [
-      'Menyelesaikan polish 9 detail tata letak Figma (penambahan field Nama lapak pada Layar 05 & posisi badge "BARU" pada Layar 08).',
-      'Melaksanakan sesi Moderated Usability Testing dan perhitungan skor SUS dengan dokumentasi foto lapangan berprivasi (wajah disamarkan).',
-      'Menambahkan layar sekunder yang ditandai pada IA: Edit Profil, Riwayat Ulasan, Riwayat Check-in, dan Ubah Lokasi Peta Penjual.',
+      'Menyelesaikan polish 9 detail tata letak UI Kit serta menambahkan 12 layar sekunder IA & HMW (Layar 21–32) + audit 273 interaksi navbar (Sudah Selesai).',
+      'Melaksanakan sesi Moderated Usability Testing dan perhitungan skor SUS di lapangan dengan dokumentasi foto berprivasi (wajah disamarkan).',
+      'Mengintegrasikan hasil skor SUS & catatan iterasi pengguna akhir ke bagian Evaluasi Uji Lapangan.',
     ],
   },
 };

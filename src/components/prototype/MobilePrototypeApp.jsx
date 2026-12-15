@@ -27,6 +27,7 @@ import {
   User,
 } from 'lucide-react';
 import './mobilePrototype.css';
+import { renderExtraScreen } from './MobilePrototypeExtraScreens';
 import {
   CoffeeCupThumb,
   KopiPinLogo,
@@ -95,6 +96,23 @@ const extraRankedVendors = [
   { id: 'saujana', name: 'Kopi Saujana', rating: '4,7', reviews: '120 ulasan', rank: 4 },
   { id: 'pakdar', name: 'Kopi Pak Dar', rating: '4,6', reviews: '98 ulasan', rank: 5 },
 ];
+
+const allVendorsCatalog = [
+  { id: 'more', name: 'More Coffee', rating: '4,9', distance: '777 m', distNum: 777, area: 'Alun-alun', status: 'Buka', payment: 'QRIS', thumbVariant: 'espresso' },
+  { id: 'aruna', name: 'Aruna Coffee', rating: '4,8', distance: '500 m', distNum: 500, area: 'Taman Kota', status: 'Buka', payment: 'QRIS', thumbVariant: 'caramel' },
+  { id: 'teman', name: 'Teman Coffee', rating: '4,7', distance: '200 m', distNum: 200, area: 'Jl. Serayu', status: 'Buka', payment: 'Tunai', thumbVariant: 'latte' },
+  { id: 'saujana', name: 'Kopi Saujana', rating: '4,7', distance: '650 m', distNum: 650, area: 'Gulun', status: 'Pindah', payment: 'QRIS', thumbVariant: 'latte' },
+  { id: 'pakdar', name: 'Kopi Pak Dar', rating: '4,6', distance: '920 m', distNum: 920, area: 'Kampus', status: 'Tutup', payment: 'Tunai', thumbVariant: 'espresso' },
+];
+
+const initialDiscussionReplies = [
+  { id: 'd1', initials: 'MA', bg: '#EBD6C2', author: 'Mas Aziel', isSelf: false, time: '45 mnt lalu', text: 'Di warung utara gerbang Taman Kota bisa numpang colok, Mas. Biasa Rp5rb sekali cas penuh.' },
+  { id: 'd2', initials: 'BD', bg: '#FDE8B0', author: 'Bu Dihaw', isSelf: false, time: '20 mnt lalu', text: 'Betul, saya juga sering titip cas di sana sebelum jam ramai sore. Orangnya ramah.' },
+  { id: 'd3', initials: 'AC', bg: '#E3F2E8', author: 'Aruna Coffee', isSelf: true, time: 'Baru saja', text: 'Kalau darurat saya bawa kabel rol 5 meter hari ini di sisi timur taman, kabari saja ya!' },
+];
+
+const PEMBELI_NAV_IDS = new Set(['06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '22', '23', '24', '27', '28']);
+const PENJUAL_NAV_IDS = new Set(['16', '17', '18', '19', '20', '25', '26', '29', '30', '31', '32']);
 
 const initialMenus = [
   { id: 'm1', name: 'Butterscotch', flavors: ['manis', 'creamy'], price: 'Rp15rb', isNew: false, variant: 'caramel' },
@@ -177,6 +195,29 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
   const [schedule, setSchedule] = useState(initialSchedule);
   const [communityPosts, setCommunityPosts] = useState(initialCommunity);
   const [communityDraft, setCommunityDraft] = useState('');
+
+  // Extended 33-screen state (screens 21-32)
+  const [buyerName, setBuyerName] = useState('Sandya');
+  const [buyerUsername, setBuyerUsername] = useState('sandya.kopi');
+  const [buyerEmail, setBuyerEmail] = useState('nama@email.com');
+  const [buyerArea, setBuyerArea] = useState('Alun-alun & Taman Kota');
+  const [sellerArea, setSellerArea] = useState('Alun-alun');
+  const [stallName, setStallName] = useState('Aruna Coffee');
+  const [stallBio, setStallBio] = useState('Manual brew & espresso klasik dekat Sirkuit Bantaran & Taman Kota.');
+  const [stallHours, setStallHours] = useState('15.00 – 22.00 WIB');
+  const [acceptsQris, setAcceptsQris] = useState(true);
+  const [acceptsCash, setAcceptsCash] = useState(true);
+  const [allStallsQuery, setAllStallsQuery] = useState('Kopi Madiun');
+  const [allStallsChip, setAllStallsChip] = useState('Semua');
+  const [discussionReplies, setDiscussionReplies] = useState(initialDiscussionReplies);
+  const [replyDraft, setReplyDraft] = useState('');
+  const [settingsState, setSettingsState] = useState({
+    reviewNotif: true,
+    batteryReminder: true,
+    communityInfo: true,
+    weatherOff: false,
+  });
+  const [menuAvailable, setMenuAvailable] = useState({});
 
   const go = (target, toastMsg) => {
     if (toastMsg && onToast) onToast(toastMsg);
@@ -343,7 +384,14 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
       const isSeller = screenId === '03';
       return (
         <div className="kl-scroll kl-scroll-no-nav" style={{ paddingTop: '12px' }}>
-          <KopiPinLogo size={46} />
+          <button
+            type="button"
+            aria-label="Kembali ke Onboarding"
+            onClick={() => go('01')}
+            style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'inline-flex' }}
+          >
+            <KopiPinLogo size={46} />
+          </button>
           <h2 className="kl-title-lg" style={{ marginTop: '10px' }}>Login</h2>
           <p className="kl-subtitle" style={{ marginTop: '3px', marginBottom: '12px' }}>
             {isSeller ? 'Lanjutkan untuk masuk ke akun lapakmu' : 'Lanjutkan untuk masuk ke akunmu'}
@@ -414,7 +462,7 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
               />
               Ingat saya
             </label>
-            <button type="button" className="kl-link-sm" onClick={() => notify('Tautan reset kata sandi dikirim ke email.')}>
+            <button type="button" className="kl-link-sm" onClick={() => go('21')}>
               Lupa password?
             </button>
           </div>
@@ -462,7 +510,14 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
       const isSeller = screenId === '05';
       return (
         <div className="kl-scroll kl-scroll-no-nav" style={{ paddingTop: '10px' }}>
-          <KopiPinLogo size={42} />
+          <button
+            type="button"
+            aria-label="Kembali ke Onboarding"
+            onClick={() => go('01')}
+            style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'inline-flex' }}
+          >
+            <KopiPinLogo size={42} />
+          </button>
           <h2 className="kl-title-lg" style={{ marginTop: '8px' }}>Registrasi</h2>
           <p className="kl-subtitle" style={{ marginTop: '2px', marginBottom: '10px' }}>
             {isSeller ? 'Lanjutkan untuk membuat akun lapakmu' : 'Lanjutkan untuk membuat akunmu'}
@@ -580,7 +635,7 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
       return (
         <div className="kl-scroll">
           <div className="kl-topbar">
-            <h2 className="kl-title-lg" style={{ fontSize: '20px' }}>Halo, Sandya</h2>
+            <h2 className="kl-title-lg" style={{ fontSize: '20px' }}>Halo, {buyerName}</h2>
             <button type="button" className="kl-icon-btn" aria-label="Notifikasi" onClick={() => go('13')}>
               <Bell size={16} />
               <span className="kl-notif-dot" />
@@ -588,18 +643,33 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
           </div>
 
           <div className="kl-input-box kl-search-pill" style={{ marginBottom: '4px' }}>
-            <Search size={14} color="#7D746D" />
+            <button
+              type="button"
+              aria-label="Buka pencarian semua lapak"
+              onClick={() => go('27')}
+              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'inline-flex' }}
+            >
+              <Search size={14} color="#8A5530" />
+            </button>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari kopi keliling..."
             />
+            <button
+              type="button"
+              className="kl-link-sm"
+              style={{ fontSize: '10px', flexShrink: 0 }}
+              onClick={() => go('27')}
+            >
+              Semua
+            </button>
           </div>
 
           <div className="kl-section-row">
             <span className="kl-section-title">Rekomendasi kopi untukmu</span>
-            <button type="button" className="kl-link-sm" onClick={() => go('12')}>
+            <button type="button" className="kl-link-sm" onClick={() => go('27')}>
               Lihat semua
             </button>
           </div>
@@ -669,7 +739,7 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
       return (
         <div className="kl-scroll">
           <div className="kl-topbar">
-            <h2 className="kl-title-lg" style={{ fontSize: '20px' }}>Halo, Sandya</h2>
+            <h2 className="kl-title-lg" style={{ fontSize: '20px' }}>Halo, {buyerName}</h2>
             <button type="button" className="kl-icon-btn" aria-label="Notifikasi" onClick={() => go('13')}>
               <Bell size={16} />
               <span className="kl-notif-dot" />
@@ -677,13 +747,23 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
           </div>
 
           <div className="kl-input-box kl-search-pill" style={{ marginBottom: '10px' }}>
-            <Search size={14} color="#7D746D" />
+            <button
+              type="button"
+              aria-label="Buka direktori semua lapak"
+              onClick={() => go('27')}
+              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'inline-flex' }}
+            >
+              <Search size={14} color="#8A5530" />
+            </button>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari kopi keliling..."
             />
+            <button type="button" className="kl-link-sm" style={{ fontSize: '10px', flexShrink: 0 }} onClick={() => go('27')}>
+              Semua
+            </button>
           </div>
 
           {/* Filter pills cleanly spaced 6px apart */}
@@ -781,9 +861,13 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11.5px' }}>
               <span className="kl-pill-status kl-pill-open">● {activeVendor.status}</span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontWeight: 700 }}>
+              <button
+                type="button"
+                onClick={() => go('09')}
+                style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '3px', fontWeight: 700, fontSize: '11.5px', color: '#2A180B' }}
+              >
                 <Star size={12} fill="#E8A92A" color="#E8A92A" /> {activeVendor.rating} ({activeVendor.reviewsLabel})
-              </span>
+              </button>
             </div>
 
             <button type="button" className="kl-btn kl-btn-primary kl-btn-sm" onClick={() => go('11')}>
@@ -796,14 +880,24 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
             showUserDot={false}
             pins={[{ id: activeVendor.id, name: activeVendor.name, status: 'terpilih', x: 50, y: 42 }]}
             selectedPinId={activeVendor.id}
+            expandMode="expand"
+            onToggleExpand={() => go('07')}
           />
 
-          <div className="kl-note-box" style={{ margin: '10px 0' }}>
-            <Tag size={14} color="#78510C" style={{ flexShrink: 0, marginTop: '1px' }} />
-            <span>
-              <strong>Catatan penjual:</strong> {sellerNote}
+          <button
+            type="button"
+            className="kl-note-box kl-card-click"
+            style={{ margin: '10px 0', alignItems: 'center', justifyContent: 'space-between' }}
+            onClick={() => go('28')}
+          >
+            <span style={{ display: 'flex', alignItems: 'flex-start', gap: '7px' }}>
+              <Tag size={14} color="#78510C" style={{ flexShrink: 0, marginTop: '1px' }} />
+              <span>
+                <strong>Catatan penjual:</strong> {sellerNote}
+              </span>
             </span>
-          </div>
+            <span style={{ fontSize: '10px', fontWeight: 800, color: '#8A5530', whiteSpace: 'nowrap' }}>QRIS &gt;</span>
+          </button>
 
           <div className="kl-section-row" style={{ marginTop: '6px' }}>
             <span className="kl-section-title">Daftar menu</span>
@@ -1106,10 +1200,15 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
             </button>
           </div>
 
-          <div className="kl-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', padding: '9px 11px' }}>
+          <button
+            type="button"
+            className="kl-card kl-card-click"
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', padding: '9px 11px' }}
+            onClick={() => go('07')}
+          >
             <span style={{ fontSize: '12px', fontWeight: 700 }}>Area: Kota Madiun</span>
             <ChevronRight size={15} color="#7D746D" />
-          </div>
+          </button>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {rankedList.map((item) => {
@@ -1294,15 +1393,15 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
                 justifyContent: 'center',
               }}
             >
-              S
+              {(buyerName.trim()[0] || 'S').toUpperCase()}
             </div>
-            <div style={{ fontWeight: 900, fontSize: '16px', marginTop: '6px' }}>Sandya</div>
-            <div style={{ fontSize: '11.5px', color: '#5C534D' }}>nama@email.com</div>
+            <div style={{ fontWeight: 900, fontSize: '16px', marginTop: '6px' }}>{buyerName}</div>
+            <div style={{ fontSize: '11.5px', color: '#5C534D' }}>{buyerEmail}</div>
             <button
               type="button"
               className="kl-btn kl-btn-outline kl-btn-sm"
               style={{ marginTop: '8px' }}
-              onClick={() => notify('Edit profil merupakan layar sekunder di luar 21 layar inti (IA).')}
+              onClick={() => go('22')}
             >
               Edit profil
             </button>
@@ -1310,22 +1409,28 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '7px', marginBottom: '12px' }}>
             {[
-              { val: reviewStat, label: 'Ulasan' },
-              { val: checkInStat, label: 'Check-in' },
-              { val: favoriteIds.length, label: 'Favorit' },
+              { val: reviewStat, label: 'Ulasan', target: '23' },
+              { val: checkInStat, label: 'Check-in', target: '24' },
+              { val: favoriteIds.length, label: 'Favorit', target: '13' },
             ].map((s) => (
-              <div key={s.label} style={{ background: '#F3ECE4', borderRadius: '12px', padding: '9px 6px', textAlign: 'center' }}>
+              <button
+                key={s.label}
+                type="button"
+                className="kl-card-click"
+                onClick={() => go(s.target)}
+                style={{ background: '#F3ECE4', border: 'none', borderRadius: '12px', padding: '9px 6px', textAlign: 'center' }}
+              >
                 <div style={{ fontWeight: 900, fontSize: '18px', color: '#58341B' }}>{s.val}</div>
                 <div style={{ fontSize: '10.5px', color: '#5C534D' }}>{s.label}</div>
-              </div>
+              </button>
             ))}
           </div>
 
           <div className="kl-card" style={{ padding: 0, overflow: 'hidden', marginBottom: '12px' }}>
             {[
               { icon: Heart, label: 'Favorit saya', action: () => go('13') },
-              { icon: MessageSquare, label: 'Riwayat ulasan', action: () => notify('Layar Riwayat Ulasan tercatat pada IA sebagai pengembangan lanjutan.') },
-              { icon: CheckCircle2, label: 'Riwayat check-in', action: () => notify('Layar Riwayat Check-in tercatat pada IA sebagai pengembangan lanjutan.') },
+              { icon: MessageSquare, label: 'Riwayat ulasan', action: () => go('23') },
+              { icon: CheckCircle2, label: 'Riwayat check-in', action: () => go('24') },
               { icon: Bell, label: 'Pengaturan notifikasi', action: () => go('13') },
             ].map((row, idx) => {
               const Icon = row.icon;
@@ -1358,7 +1463,7 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
             })}
           </div>
 
-          <button type="button" className="kl-btn kl-btn-danger" onClick={() => go('00', 'Keluar ke Splash Screen.')}>
+          <button type="button" className="kl-btn kl-btn-danger" onClick={() => go('02', 'Keluar ke layar Login Pembeli.')}>
             <LogOut size={15} /> Keluar
           </button>
         </div>
@@ -1490,7 +1595,11 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
                     type="button"
                     onClick={() => {
                       setSellerStatus(opt.val);
-                      notify(`Status lapak diubah menjadi ${opt.val.toUpperCase()}.`);
+                      if (opt.val === 'Pindah') {
+                        go('25', 'Pilih titik lokasi pindah lapak!');
+                      } else {
+                        notify(`Status lapak diubah menjadi ${opt.val.toUpperCase()}.`);
+                      }
                     }}
                     style={{
                       height: '34px',
@@ -1513,11 +1622,11 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
           </div>
 
           <div className="kl-section-row" style={{ marginTop: '4px' }}>
-            <span className="kl-section-title">Lokasi: Alun-alun</span>
+            <span className="kl-section-title">Lokasi: {sellerArea}</span>
             <button
               type="button"
               className="kl-link-sm"
-              onClick={() => notify('Layar Ubah Lokasi Penjual merupakan pengembangan lanjutan di luar 21 layar (IA).')}
+              onClick={() => go('25')}
             >
               Ubah
             </button>
@@ -1529,13 +1638,15 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
             pins={[
               {
                 id: 'aruna',
-                name: 'Aruna Coffee',
+                name: stallName,
                 status: sellerStatus === 'Tutup' ? 'tutup' : 'terpilih',
                 x: 50,
                 y: 44,
               },
             ]}
             selectedPinId="aruna"
+            expandMode="expand"
+            onToggleExpand={() => go('25')}
           />
 
           <div className="kl-card" style={{ marginTop: '12px', padding: '12px' }}>
@@ -1550,7 +1661,7 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
               <button
                 type="button"
                 className="kl-btn kl-btn-primary kl-btn-sm"
-                onClick={() => notify('Catatan untuk pelanggan diperbarui & tampil di Detail Lapak!')}
+                onClick={() => go('20', 'Catatan untuk pelanggan diperbarui & tampil di Detail Lapak!')}
               >
                 Kirim
               </button>
@@ -1663,9 +1774,14 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
             <span>Badge “Baru” muncul otomatis pada menu baru.</span>
           </div>
 
-          <div style={{ fontSize: '11.5px', color: '#5C534D', marginBottom: '10px' }}>
-            Menu aktif: <strong style={{ color: '#2A180B' }}>{menus.length}</strong>
-          </div>
+          <button
+            type="button"
+            className="kl-link-sm"
+            style={{ fontSize: '11.5px', color: '#5C534D', marginBottom: '10px', display: 'inline-block' }}
+            onClick={() => go('31')}
+          >
+            Menu aktif: <strong style={{ color: '#2A180B', textDecoration: 'underline' }}>{menus.length}</strong> · Kelola katalog →
+          </button>
 
           <button type="button" className="kl-btn kl-btn-primary" onClick={saveMenu}>
             Simpan menu
@@ -1805,7 +1921,20 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '9px', marginBottom: '16px' }}>
             {communityPosts.map((post) => (
-              <div key={post.id} className="kl-card" style={{ padding: '10px 12px' }}>
+              <div
+                key={post.id}
+                className="kl-card kl-card-click"
+                role="button"
+                tabIndex={0}
+                style={{ padding: '10px 12px' }}
+                onClick={() => go('29')}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    go('29');
+                  }
+                }}
+              >
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '9px' }}>
                   <span
                     style={{
@@ -1835,7 +1964,10 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
                       type="button"
                       className="kl-link-sm"
                       style={{ marginTop: '5px', fontSize: '11px' }}
-                      onClick={() => notify(`Membalas pesan ${post.author}`)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        go('29');
+                      }}
                     >
                       Balas
                     </button>
@@ -1880,6 +2012,55 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
       );
     }
 
+    // 21-32: Extended IA & HMW Screens
+    if (Number(screenId) >= 21) {
+      return renderExtraScreen(screenId, {
+        go,
+        notify,
+        openVendorDetail,
+        activeVendor,
+        vendorsCatalog: allVendorsCatalog,
+        reviews,
+        checkInCount,
+        menus,
+        emailInput,
+        setEmailInput,
+        buyerName,
+        setBuyerName,
+        buyerUsername,
+        setBuyerUsername,
+        buyerEmail,
+        setBuyerEmail,
+        buyerArea,
+        setBuyerArea,
+        sellerArea,
+        setSellerArea,
+        sellerStatus,
+        stallName,
+        setStallName,
+        stallBio,
+        setStallBio,
+        stallHours,
+        setStallHours,
+        acceptsQris,
+        setAcceptsQris,
+        acceptsCash,
+        setAcceptsCash,
+        allStallsQuery,
+        setAllStallsQuery,
+        allStallsChip,
+        setAllStallsChip,
+        discussionReplies,
+        setDiscussionReplies,
+        replyDraft,
+        setReplyDraft,
+        settingsState,
+        setSettingsState,
+        menuAvailable,
+        setMenuAvailable,
+      });
+    }
+
     // 20: Profil Penjual
     return (
       <div className="kl-scroll">
@@ -1895,7 +2076,7 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
           <CoffeeCupThumb variant="caramel" size={56} radius={28} />
           <div>
-            <div style={{ fontWeight: 900, fontSize: '16px' }}>Aruna Coffee</div>
+            <div style={{ fontWeight: 900, fontSize: '16px' }}>{stallName}</div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', margin: '2px 0 4px' }}>
               <Star size={12} fill="#E8A92A" color="#E8A92A" /> <strong>4,8</strong>
             </div>
@@ -1907,34 +2088,49 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
           type="button"
           className="kl-btn kl-btn-outline"
           style={{ height: '35px', marginBottom: '12px', fontSize: '12px' }}
-          onClick={() => notify('Layar Edit Profil Lapak tercatat sebagai pengembangan lanjutan pada IA.')}
+          onClick={() => go('26')}
         >
           Edit profil lapak
         </button>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '7px', marginBottom: '12px' }}>
-          <div style={{ background: '#F3ECE4', borderRadius: '12px', padding: '9px 6px', textAlign: 'center' }}>
+          <button
+            type="button"
+            className="kl-card-click"
+            onClick={() => go('09')}
+            style={{ background: '#F3ECE4', border: 'none', borderRadius: '12px', padding: '9px 6px', textAlign: 'center' }}
+          >
             <div style={{ fontWeight: 900, fontSize: '17px', color: '#58341B' }}>210</div>
             <div style={{ fontSize: '10.5px', color: '#5C534D' }}>Ulasan</div>
-          </div>
-          <div style={{ background: '#FFF6DD', borderRadius: '12px', padding: '9px 6px', textAlign: 'center' }}>
+          </button>
+          <button
+            type="button"
+            className="kl-card-click"
+            onClick={() => go('32')}
+            style={{ background: '#FFF6DD', border: 'none', borderRadius: '12px', padding: '9px 6px', textAlign: 'center' }}
+          >
             <div style={{ fontWeight: 900, fontSize: '17px', color: '#78510C' }}>#2</div>
             <div style={{ fontSize: '10.5px', color: '#78510C' }}>Peringkat</div>
-          </div>
-          <div style={{ background: '#F3ECE4', borderRadius: '12px', padding: '9px 6px', textAlign: 'center' }}>
+          </button>
+          <button
+            type="button"
+            className="kl-card-click"
+            onClick={() => go('31')}
+            style={{ background: '#F3ECE4', border: 'none', borderRadius: '12px', padding: '9px 6px', textAlign: 'center' }}
+          >
             <div style={{ fontWeight: 900, fontSize: '17px', color: '#58341B' }}>{menus.length}</div>
             <div style={{ fontSize: '10.5px', color: '#5C534D' }}>Menu</div>
-          </div>
+          </button>
         </div>
 
         <div className="kl-card" style={{ padding: 0, overflow: 'hidden', marginBottom: '12px' }}>
           {[
-            { icon: Camera, label: 'Foto & info lapak', action: () => notify('Layar Foto & Info Lapak merupakan pengembangan lanjutan (IA).') },
-            { icon: Store, label: 'Kelola menu', action: () => go('17') },
+            { icon: Camera, label: 'Foto & info lapak', action: () => go('26') },
+            { icon: Store, label: 'Kelola menu', action: () => go('31') },
             { icon: Calendar, label: 'Jadwal mingguan', action: () => go('18') },
-            { icon: Trophy, label: 'Peringkat di area saya', action: () => go('12') },
+            { icon: Trophy, label: 'Peringkat di area saya', action: () => go('32') },
             { icon: MessageSquare, label: 'Komunitas penjual', action: () => go('19') },
-            { icon: Settings, label: 'Pengaturan', action: () => notify('Pengaturan akun & notifikasi lapak.') },
+            { icon: Settings, label: 'Pengaturan', action: () => go('30') },
           ].map((row, idx) => {
             const Icon = row.icon;
             return (
@@ -1966,24 +2162,40 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
           })}
         </div>
 
-        <button type="button" className="kl-btn kl-btn-danger" onClick={() => go('00', 'Keluar ke Splash Screen.')}>
+        <button type="button" className="kl-btn kl-btn-danger" onClick={() => go('03', 'Keluar ke layar Login Penjual.')}>
           <LogOut size={15} /> Keluar
         </button>
       </div>
     );
   };
 
-  const showPembeliNav = Number(screenId) >= 6 && Number(screenId) <= 15;
-  const showPenjualNav = Number(screenId) >= 16 && Number(screenId) <= 20;
+  const showPembeliNav = PEMBELI_NAV_IDS.has(screenId);
+  const showPenjualNav = PENJUAL_NAV_IDS.has(screenId);
   const pembeliActiveTab =
-    screenId === '12' || screenId === '13' || screenId === '14' ? screenId : '06';
+    screenId === '12'
+      ? '12'
+      : screenId === '13'
+        ? '13'
+        : screenId === '14' || screenId === '22' || screenId === '23' || screenId === '24'
+          ? '14'
+          : '06';
+  const penjualActiveTab =
+    screenId === '17' || screenId === '31'
+      ? '17'
+      : screenId === '18'
+        ? '18'
+        : screenId === '19' || screenId === '29'
+          ? '19'
+          : screenId === '20' || screenId === '26' || screenId === '30' || screenId === '32'
+            ? '20'
+            : '16';
 
   return (
     <div className="kl-app" style={previewOnly ? { pointerEvents: 'none', userSelect: 'none' } : undefined}>
       <PhoneStatusBar />
       {renderScreen()}
       {showPembeliNav && <PembeliBottomNav activeTab={pembeliActiveTab} onNavigate={(t) => go(t)} />}
-      {showPenjualNav && <PenjualBottomNav activeTab={screenId} onNavigate={(t) => go(t)} />}
+      {showPenjualNav && <PenjualBottomNav activeTab={penjualActiveTab} onNavigate={(t) => go(t)} />}
     </div>
   );
 }
