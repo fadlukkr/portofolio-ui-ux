@@ -1,0 +1,617 @@
+.kl-scaled-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #FAF7F4;
+}
+
+.kl-scaled-canvas {
+  width: 320px;
+  height: 695px;
+  transform-origin: top left;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kl-app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #FAF7F4;
+  color: #2A180B;
+  font-family: var(--font-roboto, 'Roboto', system-ui, sans-serif);
+  font-size: 13px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: left;
+}
+
+.kl-app * {
+  box-sizing: border-box;
+}
+
+.kl-app h1,
+.kl-app h2,
+.kl-app h3,
+.kl-app h4 {
+  font-family: var(--font-lato, 'Lato', sans-serif);
+  margin: 0;
+  color: #2A180B;
+}
+
+/* Status bar */
+.kl-statusbar {
+  height: 26px;
+  padding: 6px 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2A180B;
+  flex-shrink: 0;
+  z-index: 4;
+}
+
+.kl-statusbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Scrollable body */
+.kl-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 16px 88px;
+  scrollbar-width: none;
+}
+
+.kl-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.kl-scroll-no-nav {
+  padding-bottom: 20px;
+}
+
+/* Header bars */
+.kl-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.kl-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kl-title-lg {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.kl-title-md {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.kl-subtitle {
+  font-size: 12px;
+  color: #5C534D;
+  line-height: 1.4;
+}
+
+.kl-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #DDD6CF;
+  background: #FFFFFF;
+  color: #2A180B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.kl-icon-btn:hover {
+  border-color: #8A5530;
+  transform: scale(1.04);
+}
+
+.kl-notif-dot {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #D64533;
+  border: 1.5px solid #FFFFFF;
+}
+
+/* Search & Input controls */
+.kl-field-group {
+  margin-bottom: 10px;
+}
+
+.kl-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2A180B;
+  margin-bottom: 4px;
+}
+
+.kl-input-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1.2px solid #DDD6CF;
+  border-radius: 12px;
+  padding: 0 11px;
+  height: 38px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kl-input-box:focus-within {
+  border-color: #8A5530;
+  box-shadow: 0 0 0 3px #EBD6C2;
+}
+
+.kl-input-box input,
+.kl-textarea {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-family: inherit;
+  font-size: 12px;
+  color: #2A180B;
+}
+
+.kl-input-box input::placeholder,
+.kl-textarea::placeholder {
+  color: #7D746D;
+}
+
+.kl-textarea {
+  width: 100%;
+  min-height: 62px;
+  resize: none;
+  background: #FFFFFF;
+  border: 1.2px solid #DDD6CF;
+  border-radius: 12px;
+  padding: 9px 11px;
+  line-height: 1.4;
+}
+
+.kl-textarea:focus {
+  border-color: #8A5530;
+  box-shadow: 0 0 0 3px #EBD6C2;
+}
+
+.kl-search-pill {
+  border-radius: 999px;
+  height: 38px;
+  box-shadow: 0 4px 12px rgba(42, 24, 11, 0.04);
+}
+
+/* Role tabs on Login / Registrasi */
+.kl-role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.kl-role-tab {
+  border: 1.3px solid #DDD6CF;
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 8px 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kl-role-tab.active {
+  background: #F7EEE6;
+  border-color: #8A5530;
+  box-shadow: 0 3px 10px rgba(138, 85, 48, 0.12);
+}
+
+.kl-role-tab strong {
+  display: block;
+  font-size: 12.5px;
+  color: #2A180B;
+}
+
+.kl-role-tab span {
+  display: block;
+  font-size: 10.5px;
+  color: #5C534D;
+}
+
+/* Buttons */
+.kl-btn {
+  width: 100%;
+  height: 40px;
+  border-radius: 12px;
+  border: 1.2px solid transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.kl-btn:active {
+  transform: scale(0.985);
+}
+
+.kl-btn-primary {
+  background: #8A5530;
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(138, 85, 48, 0.24);
+}
+
+.kl-btn-primary:hover {
+  background: #704424;
+}
+
+.kl-btn-outline {
+  background: #FFFFFF;
+  color: #8A5530;
+  border-color: #8A5530;
+}
+
+.kl-btn-outline:hover {
+  background: #F7EEE6;
+}
+
+.kl-btn-caramel {
+  background: #E8A92A;
+  color: #2A180B;
+  box-shadow: 0 6px 14px rgba(232, 169, 42, 0.28);
+}
+
+.kl-btn-caramel:hover {
+  background: #F0B63F;
+}
+
+.kl-btn-danger {
+  background: #D64533;
+  color: #FFFFFF;
+}
+
+.kl-btn-danger:hover {
+  background: #B93A2B;
+}
+
+.kl-btn-sm {
+  height: 31px;
+  padding: 0 11px;
+  width: auto;
+  border-radius: 999px;
+  font-size: 11.5px;
+}
+
+/* Cards & Lists */
+.kl-card {
+  background: #FFFFFF;
+  border: 1px solid #E5DDD5;
+  border-radius: 14px;
+  padding: 10px 11px;
+  box-shadow: 0 4px 12px rgba(42, 24, 11, 0.04);
+}
+
+.kl-card-click {
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.kl-card-click:hover {
+  border-color: #D9B391;
+  transform: translateY(-1px);
+}
+
+.kl-section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 8px;
+}
+
+.kl-section-title {
+  font-family: var(--font-lato, 'Lato', sans-serif);
+  font-size: 14px;
+  font-weight: 900;
+  color: #2A180B;
+}
+
+.kl-link-sm {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #8A5530;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Badges & Status */
+.kl-pill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.kl-pill-open {
+  background: #E3F2E8;
+  color: #2E7D4F;
+}
+
+.kl-pill-pindah {
+  background: #FFF6DD;
+  color: #78510C;
+}
+
+.kl-pill-tutup {
+  background: #FDE8E4;
+  color: #B93A2B;
+}
+
+.kl-badge-baru {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  background: #E8A92A;
+  color: #2A180B;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Recommendation 3-col strip */
+.kl-rec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.kl-rec-card {
+  background: #FFFFFF;
+  border: 1px solid #E5DDD5;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.kl-rec-card:hover {
+  border-color: #8A5530;
+  transform: translateY(-2px);
+}
+
+/* Notice & Catatan Box */
+.kl-note-box {
+  background: #FFF6DD;
+  border: 1px solid #FDE8B0;
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 11px;
+  color: #503608;
+}
+
+/* Bottom Navigation Pills */
+.kl-bottom-nav-wrap {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 8;
+}
+
+.kl-bottom-nav {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid #DDD6CF;
+  border-radius: 999px;
+  padding: 4px;
+  display: grid;
+  box-shadow: 0 10px 26px rgba(42, 24, 11, 0.14);
+}
+
+.kl-nav-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kl-nav-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.kl-nav-item {
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 5px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  color: #7D746D;
+  font-size: 9.5px;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.kl-nav-item.active {
+  background: #F7EEE6;
+  color: #8A5530;
+}
+
+/* Splash Screen 00 Radar */
+.kl-radar-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid #EBD6C2;
+  background: rgba(247, 238, 230, 0.42);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: klRadarPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes klRadarPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.045);
+    opacity: 0.98;
+  }
+}
+
+/* Map canvas */
+.kl-map-box {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #DDD6CF;
+  background: #EFE9E0;
+}
+
+.kl-user-pulse {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(42, 24, 11, 0.18);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kl-user-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2A180B;
+  border: 2px solid #FFFFFF;
+}
+
+/* Flavor & Filter Chips */
+.kl-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kl-chip {
+  border: 1px solid #DDD6CF;
+  background: #FFFFFF;
+  color: #3D3733;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.kl-chip.active {
+  background: #8A5530;
+  border-color: #8A5530;
+  color: #FFFFFF;
+}
+
+/* Check-in stacked avatars with crisp white 2px ring */
+.kl-avatar-stack {
+  display: flex;
+  align-items: center;
+}
+
+.kl-avatar-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: #2A180B;
+  box-shadow: 0 2px 6px rgba(42, 24, 11, 0.1);
+}
+
+.kl-avatar-stack .kl-avatar-circle + .kl-avatar-circle {
+  margin-left: -8px;
+}
+
+/* Toggle Switch */
+.kl-switch {
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.2s ease;
+}
+
+.kl-switch-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}

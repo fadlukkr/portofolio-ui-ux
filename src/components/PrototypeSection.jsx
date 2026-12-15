@@ -4,13 +4,16 @@ import {
   ExternalLink,
   Eye,
   EyeOff,
+  Image as ImageIcon,
   Layers,
   Maximize2,
   Play,
   RotateCcw,
   Smartphone,
+  Sparkles,
 } from 'lucide-react';
 import FigmaEmbed from './FigmaEmbed';
+import MobilePrototypeApp from './prototype/MobilePrototypeApp';
 import Reveal from './Reveal';
 import { guidedScenarios, prototypeScreens } from '../data/prototypeScreens';
 import {
@@ -28,7 +31,7 @@ const roleFilters = [
 ];
 
 export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpenLightbox }) {
-  const [protoMode, setProtoMode] = useState('figma');
+  const [protoMode, setProtoMode] = useState('redesign');
   const [history, setHistory] = useState(['00']);
   const [roleFilter, setRoleFilter] = useState('ALL');
   const [showHotspots, setShowHotspots] = useState(true);
@@ -90,10 +93,10 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
           <div className="section-header" style={{ marginBottom: '2.25rem' }}>
             <h2 className="section-title">4. Prototype</h2>
             <p className="section-subtitle">
-              Terhubung langsung ke 21 layar hi-fi beresolusi 440×956 pada file Figma{' '}
-              <span className="text-highlight">UI-Kit-Design-Kopi-Link</span> dimulai dari Splash Screen terbaru
-              (node 147-2). Pilih <strong>Figma Live Prototype</strong> atau beralih ke{' '}
-              <strong>Simulasi Lokal</strong> kapan saja.
+              21 layar interaktif beresolusi 440×956 yang mengikuti token{' '}
+              <span className="text-highlight">UI Kit Kopi Link</span> tanpa mengubah alur pengguna. Coba mode{' '}
+              <strong>UI Redesign Interaktif</strong>, <strong>Figma Live Prototype</strong>, maupun{' '}
+              <strong>PNG Asli Figma</strong>.
             </p>
           </div>
         </Reveal>
@@ -102,6 +105,13 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
         <Reveal>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2rem' }}>
             <div className="tab-bar tab-bar-dark" style={{ marginBottom: 0 }}>
+              <button
+                type="button"
+                className={`tab-btn ${protoMode === 'redesign' ? 'active' : ''}`}
+                onClick={() => setProtoMode('redesign')}
+              >
+                <Sparkles size={15} /> UI Redesign Interaktif (21 Layar)
+              </button>
               <button
                 type="button"
                 className={`tab-btn ${protoMode === 'figma' ? 'active' : ''}`}
@@ -114,7 +124,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                 className={`tab-btn ${protoMode === 'local' ? 'active' : ''}`}
                 onClick={() => setProtoMode('local')}
               >
-                <Smartphone size={15} /> Simulasi Lokal (Hotspot 21 Layar)
+                <ImageIcon size={15} /> PNG Asli Figma (Hotspot)
               </button>
             </div>
           </div>
@@ -175,7 +185,15 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(253,232,176,0.14)' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '1rem',
+                    paddingTop: '0.75rem',
+                    borderTop: '1px solid rgba(253,232,176,0.14)',
+                  }}
+                >
                   {guidedScenarios.map((scenario) => (
                     <div key={scenario.id}>
                       <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'rgba(255,255,255,0.86)' }}>
@@ -206,33 +224,43 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
         ) : (
           <Reveal>
             <div className="proto-stage">
-              {/* Left: Interactive Smartphone Frame */}
+              {/* Left: Interactive Smartphone Frame (Redesign or Original PNG) */}
               <div className="phone-stage-col">
                 <div className="phone-device">
                   <div className="phone-viewport">
-                    <img
-                      key={currentScreen.id}
-                      src={currentScreen.image}
-                      alt={`${currentScreen.id} - ${currentScreen.title}`}
-                      className="phone-screen-img"
-                    />
-
-                    {currentScreen.hotspots.map((spot, idx) => (
-                      <button
-                        key={`${currentScreen.id}-${idx}`}
-                        type="button"
-                        className={`hotspot-btn ${showHotspots ? 'highlighted' : ''}`}
-                        style={{
-                          left: `${spot.x}%`,
-                          top: `${spot.y}%`,
-                          width: `${spot.w}%`,
-                          height: `${spot.h}%`,
-                        }}
-                        title={spot.label}
-                        aria-label={spot.label}
-                        onClick={() => navigateTo(spot.target, spot.toast)}
+                    {protoMode === 'redesign' ? (
+                      <MobilePrototypeApp
+                        screenId={currentScreen.id}
+                        onNavigate={navigateTo}
+                        onToast={triggerToast}
                       />
-                    ))}
+                    ) : (
+                      <>
+                        <img
+                          key={currentScreen.id}
+                          src={currentScreen.image}
+                          alt={`${currentScreen.id} - ${currentScreen.title}`}
+                          className="phone-screen-img"
+                        />
+
+                        {currentScreen.hotspots.map((spot, idx) => (
+                          <button
+                            key={`${currentScreen.id}-${idx}`}
+                            type="button"
+                            className={`hotspot-btn ${showHotspots ? 'highlighted' : ''}`}
+                            style={{
+                              left: `${spot.x}%`,
+                              top: `${spot.y}%`,
+                              width: `${spot.w}%`,
+                              height: `${spot.h}%`,
+                            }}
+                            title={spot.label}
+                            aria-label={spot.label}
+                            onClick={() => navigateTo(spot.target, spot.toast)}
+                          />
+                        ))}
+                      </>
+                    )}
 
                     {toastMsg && (
                       <div className="phone-toast" role="status">
@@ -242,7 +270,15 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', justifyContent: 'center', marginTop: '1.25rem' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '0.6rem',
+                    justifyContent: 'center',
+                    marginTop: '1.25rem',
+                  }}
+                >
                   <button
                     type="button"
                     className="btn btn-glass btn-sm"
@@ -255,18 +291,20 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                   <button type="button" className="btn btn-glass btn-sm" onClick={handleReset}>
                     <RotateCcw size={15} /> Reset (00)
                   </button>
-                  <button
-                    type="button"
-                    className="btn btn-glass btn-sm"
-                    onClick={() => setShowHotspots((prev) => !prev)}
-                  >
-                    {showHotspots ? <EyeOff size={15} /> : <Eye size={15} />}
-                    {showHotspots ? 'Sembunyikan Hotspot' : 'Sorot Area Klik'}
-                  </button>
+                  {protoMode === 'local' && (
+                    <button
+                      type="button"
+                      className="btn btn-glass btn-sm"
+                      onClick={() => setShowHotspots((prev) => !prev)}
+                    >
+                      {showHotspots ? <EyeOff size={15} /> : <Eye size={15} />}
+                      {showHotspots ? 'Sembunyikan Hotspot' : 'Sorot Area Klik'}
+                    </button>
+                  )}
                 </div>
               </div>
 
-              {/* Right: Screen Details, Guided Scenarios & Action */}
+              {/* Right: Screen Details, UI Kit Polish Highlights & Guided Scenarios */}
               <div className="proto-panel">
                 <div
                   style={{
@@ -305,7 +343,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                         )
                       }
                     >
-                      <Maximize2 size={15} /> Perbesar Layar
+                      <Maximize2 size={15} /> Perbesar PNG Asli
                     </button>
                   </div>
                 </div>
@@ -323,7 +361,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                     border: '1px solid rgba(232, 169, 42, 0.3)',
                     borderRadius: '14px',
                     padding: '0.95rem 1.1rem',
-                    marginBottom: '1.5rem',
+                    marginBottom: '1rem',
                   }}
                 >
                   <div
@@ -340,6 +378,24 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                   </div>
                   <p style={{ fontSize: '0.9rem', color: '#FDE8B0' }}>{currentScreen.designDecision}</p>
                 </div>
+
+                {protoMode === 'redesign' && (
+                  <div
+                    style={{
+                      background: 'rgba(46, 125, 79, 0.22)',
+                      border: '1px solid rgba(227, 242, 232, 0.28)',
+                      borderRadius: '12px',
+                      padding: '0.75rem 1rem',
+                      marginBottom: '1.35rem',
+                      fontSize: '0.84rem',
+                      color: '#E3F2E8',
+                    }}
+                  >
+                    <strong>UI Redesign Aktif:</strong> Semua tombol, form input, switch notifikasi, status Buka/Tutup/Pindah,
+                    check-in, dan tambah menu bekerja nyata sesuai palet UI Kit Kopi Link &amp; perbaikan layout audit
+                    (termasuk field Nama lapak di Layar 05 &amp; badge BARU di Layar 08).
+                  </div>
+                )}
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
                   {guidedScenarios.map((scenario) => (
@@ -371,7 +427,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
           </Reveal>
         )}
 
-        {/* Bottom 20-Screen Quick Switcher Strip */}
+        {/* Bottom 21-Screen Quick Switcher Strip */}
         <Reveal delay={100}>
           <div style={{ marginTop: '3rem' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>

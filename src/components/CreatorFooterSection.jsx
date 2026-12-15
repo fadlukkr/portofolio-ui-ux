@@ -102,7 +102,7 @@ export default function CreatorFooterSection() {
                   className="social-circle"
                   style={{ background: '#8A5530' }}
                   aria-label="Buka Prototype Interaktif"
-                  title="Prototype 20 Layar"
+                  title="Prototype 21 Layar"
                 >
                   <Play size={20} />
                 </a>

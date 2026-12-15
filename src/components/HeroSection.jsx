@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink, Play } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import MobilePrototypeApp from './prototype/MobilePrototypeApp';
+import { ScaledPhonePreview } from './prototype/MobilePrototypeParts';
 import { projectMeta } from '../data/kopiLinkData';
 import { buildFigmaDesignUrl, FIGMA_FILES } from '../data/figmaLinks';
 
 const heroMockups = [
-  { id: '00', src: '/assets/prototype/00-splash-screen.svg', label: '00 · Splash Screen', offset: false },
-  { id: '06', src: '/assets/prototype/06-beranda-pembeli.png', label: '06 · Beranda Pembeli', offset: true },
-  { id: '08', src: '/assets/prototype/08-detail-lapak.png', label: '08 · Detail Lapak', offset: true },
-  { id: '16', src: '/assets/prototype/16-beranda-penjual.png', label: '16 · Beranda Penjual', offset: false },
+  { id: '00', label: '00 · Splash Screen', offset: false },
+  { id: '06', label: '06 · Beranda Pembeli', offset: true },
+  { id: '08', label: '08 · Detail Lapak', offset: true },
+  { id: '16', label: '16 · Beranda Penjual', offset: false },
 ];
 
 export default function HeroSection({ onSelectScreen }) {
@@ -78,7 +80,9 @@ export default function HeroSection({ onSelectScreen }) {
               title={`Buka ${item.label} di Prototype Interaktif`}
             >
               <div className="hero-phone-bezel">
-                <img src={item.src} alt={`Mockup ${item.label}`} loading="eager" />
+                <ScaledPhonePreview>
+                  <MobilePrototypeApp screenId={item.id} previewOnly />
+                </ScaledPhonePreview>
               </div>
               <span className="hero-phone-label">{item.label}</span>
             </button>
