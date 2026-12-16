@@ -13,7 +13,7 @@ const heroMockups = [
   { id: '16', label: '16 · Beranda Penjual', offset: false },
 ];
 
-export default function HeroSection({ onSelectScreen }) {
+export default function HeroSection({ theme = 'kopi', onSelectScreen }) {
   const handlePreviewClick = (screenId) => {
     if (onSelectScreen) onSelectScreen(screenId);
     const protoEl = document.getElementById('prototype');
@@ -22,9 +22,11 @@ export default function HeroSection({ onSelectScreen }) {
     }
   };
 
+  const isLightMode = theme === 'light';
+
   return (
     <section id="hero" className="hero">
-      <InteractiveBackground variant="dark" />
+      <InteractiveBackground variant={isLightMode ? 'light' : 'dark'} />
       <div className="container">
         <div className="hero-content">
           <span className="hero-eyebrow">
@@ -33,7 +35,7 @@ export default function HeroSection({ onSelectScreen }) {
           </span>
 
           <div className="hero-logo-wrap">
-            <BrandLogo variant="light" size="lg" />
+            <BrandLogo variant={isLightMode ? 'dark' : 'light'} size="lg" />
           </div>
 
           <p className="hero-subtitle">{projectMeta.heroSubtitle}</p>

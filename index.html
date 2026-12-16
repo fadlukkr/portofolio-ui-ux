@@ -16,6 +16,17 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lato:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('kopilink-theme');
+          var valid = t === 'light' || t === 'dark' || t === 'kopi' ? t : 'kopi';
+          document.documentElement.dataset.theme = valid;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'kopi';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

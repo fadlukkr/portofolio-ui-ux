@@ -32,7 +32,9 @@ const sourceFigmaLinks = [
   },
 ];
 
-export default function OverviewSection() {
+export default function OverviewSection({ theme = 'kopi' }) {
+  const isLightMode = theme === 'light';
+
   return (
     <>
       {/* Section 2: Project Overview */}
@@ -69,7 +71,7 @@ export default function OverviewSection() {
 
           <Reveal delay={140}>
             <div className="figma-links-row" aria-label="Tautan langsung tiga file Figma sumber">
-              <span style={{ fontSize: '0.86rem', fontWeight: 700, color: '#5C534D' }}>
+              <span style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--color-text-muted)' }}>
                 Sumber Live Figma:
               </span>
               {sourceFigmaLinks.map((item) => (
@@ -90,13 +92,13 @@ export default function OverviewSection() {
 
       {/* Section 3: Background & Design Goals */}
       <section id="why-kopi-link" className="section section-roast">
-        <InteractiveBackground variant="dark" />
+        <InteractiveBackground variant={isLightMode ? 'light' : 'dark'} />
         <div className="container">
           <div className="why-grid">
             <Reveal>
               <div className="why-narrative">
                 <span className="section-kicker">Latar Belakang</span>
-                <h2 className="display-heading" style={{ color: '#FFFFFF' }}>
+                <h2 className="display-heading" style={{ color: 'var(--band-text)' }}>
                   {whyKopiLink.title}{' '}
                   <span className="text-highlight serif-accent">{whyKopiLink.highlight}</span>
                 </h2>

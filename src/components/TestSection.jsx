@@ -35,7 +35,7 @@ export default function TestSection() {
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
                 {testingData.methods.map((m) => (
                   <li key={m.label}>
-                    <strong>{m.label}:</strong> <span style={{ color: '#5C534D' }}>{m.value}</span>
+                    <strong>{m.label}:</strong> <span style={{ color: 'var(--color-text-muted)' }}>{m.value}</span>
                   </li>
                 ))}
               </ul>
@@ -43,12 +43,12 @@ export default function TestSection() {
               <div
                 style={{
                   marginTop: '1.4rem',
-                  background: '#FFF6DD',
-                  border: '1px solid #FDE8B0',
+                  background: 'var(--color-callout-bg)',
+                  border: '1px solid var(--color-callout-border)',
                   borderRadius: '14px',
                   padding: '0.9rem 1rem',
                   fontSize: '0.86rem',
-                  color: '#503608',
+                  color: 'var(--color-callout-text)',
                 }}
               >
                 <strong>Catatan Transparansi:</strong> Sesuai hasil audit dokumen proyek, skor SUS dan foto sesi uji
@@ -77,10 +77,10 @@ export default function TestSection() {
                       <tr key={row.id}>
                         <td>
                           <strong>{row.id}</strong> ({row.role})
-                          <div style={{ fontSize: '0.85rem', color: '#5C534D', marginTop: '0.2rem' }}>{row.task}</div>
+                          <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', marginTop: '0.2rem' }}>{row.task}</div>
                         </td>
-                        <td style={{ whiteSpace: 'nowrap', fontWeight: 700, color: '#8A5530' }}>{row.route}</td>
-                        <td style={{ fontSize: '0.86rem', color: '#5C534D' }}>{row.successMetric}</td>
+                        <td style={{ whiteSpace: 'nowrap', fontWeight: 700, color: 'var(--color-accent-text)' }}>{row.route}</td>
+                        <td style={{ fontSize: '0.86rem', color: 'var(--color-text-muted)' }}>{row.successMetric}</td>
                         <td>
                           <span className="badge badge-open">
                             <CheckCircle2 size={13} /> {row.status}
@@ -104,7 +104,7 @@ export default function TestSection() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 {testingData.auditFindings.map((item) => (
                   <div key={item.question}>
-                    <div style={{ fontWeight: 800, marginBottom: '0.45rem', color: '#2A180B' }}>{item.question}</div>
+                    <div style={{ fontWeight: 800, marginBottom: '0.45rem', color: 'var(--color-text)' }}>{item.question}</div>
                     <div className="quote-block" style={{ fontStyle: 'normal' }}>
                       {item.answer}
                     </div>
@@ -125,8 +125,8 @@ export default function TestSection() {
                   <div
                     key={imp.title}
                     style={{
-                      background: '#FAF7F4',
-                      border: '1px solid #DDD6CF',
+                      background: 'var(--color-surface-sub)',
+                      border: '1px solid var(--color-border)',
                       borderRadius: '14px',
                       padding: '1rem',
                     }}
@@ -134,10 +134,10 @@ export default function TestSection() {
                     <strong style={{ display: 'block', fontSize: '0.94rem', marginBottom: '0.55rem' }}>
                       {imp.title}
                     </strong>
-                    <p style={{ fontSize: '0.86rem', color: '#B93A2B', marginBottom: '0.35rem' }}>
+                    <p style={{ fontSize: '0.86rem', color: 'var(--color-negative)', marginBottom: '0.35rem' }}>
                       <strong>Before:</strong> {imp.before}
                     </p>
-                    <p style={{ fontSize: '0.86rem', color: '#2E7D4F' }}>
+                    <p style={{ fontSize: '0.86rem', color: 'var(--color-positive)' }}>
                       <strong>After:</strong> {imp.after}
                     </p>
                   </div>
@@ -152,52 +152,52 @@ export default function TestSection() {
           <div
             className="card"
             style={{
-              background: '#E3F2E8',
-              border: '1px solid #B7DFC5',
+              background: 'var(--color-success-bg)',
+              border: '1px solid var(--color-success-border)',
             }}
           >
-            <span className="card-eyebrow" style={{ color: '#2E7D4F' }}>
+            <span className="card-eyebrow" style={{ color: 'var(--color-positive)' }}>
               <Sparkles size={15} /> Kesimpulan & Refleksi Akhir
             </span>
-            <h3 style={{ fontSize: '1.5rem', color: '#1F5C38', marginBottom: '0.85rem' }}>
+            <h3 style={{ fontSize: '1.5rem', color: 'var(--color-success-heading)', marginBottom: '0.85rem' }}>
               Ringkasan Hasil Rancangan & Keputusan yang Berubah
             </h3>
-            <p style={{ color: '#244A34', marginBottom: '1.25rem', fontSize: '1rem' }}>
+            <p style={{ color: 'var(--color-success-text)', marginBottom: '1.25rem', fontSize: '1rem' }}>
               {testingData.conclusion.summary}
             </p>
 
             <div className="grid-2" style={{ gap: '1.25rem' }}>
               <div
                 style={{
-                  background: 'rgba(255,255,255,0.82)',
+                  background: 'var(--color-success-card)',
                   borderRadius: '14px',
                   padding: '1.15rem',
-                  border: '1px solid #C5E4D0',
+                  border: '1px solid var(--color-success-card-border)',
                 }}
               >
-                <strong style={{ color: '#1F5C38', display: 'block', marginBottom: '0.5rem' }}>
+                <strong style={{ color: 'var(--color-success-heading)', display: 'block', marginBottom: '0.5rem' }}>
                   {testingData.conclusion.changedDecision.title}
                 </strong>
-                <p style={{ fontSize: '0.88rem', color: '#B93A2B', marginBottom: '0.4rem' }}>
+                <p style={{ fontSize: '0.88rem', color: 'var(--color-negative)', marginBottom: '0.4rem' }}>
                   <strong>Sebelum:</strong> {testingData.conclusion.changedDecision.before}
                 </p>
-                <p style={{ fontSize: '0.88rem', color: '#2E7D4F' }}>
+                <p style={{ fontSize: '0.88rem', color: 'var(--color-positive)' }}>
                   <strong>Sesudah:</strong> {testingData.conclusion.changedDecision.after}
                 </p>
               </div>
 
               <div
                 style={{
-                  background: 'rgba(255,255,255,0.82)',
+                  background: 'var(--color-success-card)',
                   borderRadius: '14px',
                   padding: '1.15rem',
-                  border: '1px solid #C5E4D0',
+                  border: '1px solid var(--color-success-card-border)',
                 }}
               >
-                <strong style={{ color: '#1F5C38', display: 'block', marginBottom: '0.5rem' }}>
+                <strong style={{ color: 'var(--color-success-heading)', display: 'block', marginBottom: '0.5rem' }}>
                   Rencana Pengembangan Selanjutnya
                 </strong>
-                <ul style={{ fontSize: '0.88rem', color: '#244A34', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                <ul style={{ fontSize: '0.88rem', color: 'var(--color-success-text)', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                   {testingData.conclusion.nextSteps.map((step, i) => (
                     <li key={i}>{step}</li>
                   ))}

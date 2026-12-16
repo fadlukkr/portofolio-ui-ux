@@ -2,29 +2,51 @@ import { useEffect, useRef } from 'react';
 
 const PALETTES = {
   dark: {
-    auraOuter: 'rgba(232, 169, 42, 0.22)',
-    auraMid: 'rgba(186, 118, 40, 0.085)',
-    auraInner: 'rgba(253, 232, 176, 0.14)',
+    auraOuter: 'rgba(232, 169, 42, 0.24)',
+    auraMid: 'rgba(196, 112, 42, 0.10)',
+    auraInner: 'rgba(253, 232, 176, 0.16)',
+    nebulaOuter: 'rgba(196, 112, 42, 0.14)',
+    nebulaMid: 'rgba(232, 169, 42, 0.05)',
     particlePrimary: [253, 232, 176], // #FDE8B0
     particleSecondary: [232, 169, 42], // #E8A92A
     threadCursor: [253, 232, 176],
     threadPartner: [232, 169, 42],
     ripple: [253, 232, 176],
     baseAlphaRange: [0.22, 0.65],
-    auraRadius: 290,
+    auraRadius: 295,
+    nebulaRadius: 340,
     maxThreadAlpha: 0.28,
   },
   light: {
-    auraOuter: 'rgba(232, 169, 42, 0.16)',
-    auraMid: 'rgba(138, 85, 48, 0.055)',
-    auraInner: 'rgba(232, 169, 42, 0.10)',
+    auraOuter: 'rgba(232, 169, 42, 0.17)',
+    auraMid: 'rgba(201, 140, 24, 0.065)',
+    auraInner: 'rgba(253, 232, 176, 0.20)',
+    nebulaOuter: 'rgba(201, 140, 24, 0.08)',
+    nebulaMid: 'rgba(138, 85, 48, 0.03)',
     particlePrimary: [138, 85, 48], // #8A5530
     particleSecondary: [201, 140, 24], // #C98C18
     threadCursor: [138, 85, 48],
     threadPartner: [201, 140, 24],
     ripple: [138, 85, 48],
-    baseAlphaRange: [0.18, 0.46],
-    auraRadius: 260,
+    baseAlphaRange: [0.18, 0.45],
+    auraRadius: 265,
+    nebulaRadius: 340,
+    maxThreadAlpha: 0.22,
+  },
+  'kopi-light': {
+    auraOuter: 'rgba(232, 169, 42, 0.18)',
+    auraMid: 'rgba(138, 85, 48, 0.08)',
+    auraInner: 'rgba(253, 232, 176, 0.16)',
+    nebulaOuter: 'rgba(138, 85, 48, 0.09)',
+    nebulaMid: 'rgba(232, 169, 42, 0.04)',
+    particlePrimary: [138, 85, 48], // #8A5530
+    particleSecondary: [201, 140, 24], // #C98C18
+    threadCursor: [138, 85, 48],
+    threadPartner: [201, 140, 24],
+    ripple: [138, 85, 48],
+    baseAlphaRange: [0.20, 0.48],
+    auraRadius: 270,
+    nebulaRadius: 340,
     maxThreadAlpha: 0.24,
   },
 };
@@ -70,7 +92,7 @@ export default function InteractiveBackground({ variant = 'light', fixed = false
     let height = 0;
     let dpr = 1;
     let particles = [];
-    const trail = [];
+    const specks = [];
     const ripples = [];
 
     const pointer = {
@@ -78,6 +100,8 @@ export default function InteractiveBackground({ variant = 'light', fixed = false
       targetY: 0,
       x: 0,
       y: 0,
+      trailX: 0,
+      trailY: 0,
       lastSpawnX: null,
       lastSpawnY: null,
       active: false,
@@ -116,7 +140,11 @@ export default function InteractiveBackground({ variant = 'light', fixed = false
 
     const mapClientPoint = (clientX, clientY) => {
       if (fixed) {
-        return { x: clientX, y: clientY, inside: clientX >= 0 && clientY >= 0 && clientX <= width && clientY <= height };
+        return {
+          x: clientX,
+          y: clientY,
+          inside: clientX >= 0 && clientY >= 0 && clientX <= width && clientY <= height,
+        };
       }
       const rect = canvas.getBoundingClientRect();
       const x = clientX - rect.left;
@@ -137,6 +165,8 @@ export default function InteractiveBackground({ variant = 'light', fixed = false
       if (!pointer.active && pointer.glowAlpha < 0.05) {
         pointer.x = mapped.x;
         pointer.y = mapped.y;
+        pointer.trailX = mapped.x;
+        pointer.trailY = mapped.y;
       }
 
       pointer.targetX = mapped.x;
@@ -154,7 +184,7 @@ export default function InteractiveBackground({ variant = 'light', fixed = false
       if (Math.hypot(dx, dy) > 7) {
         pointer.lastSpawnX = mapped.x;
         pointer.lastSpawnY = mapped.y;
-        trail.push({
+        specks.push({
           x: mapped.x + (Math.random() - 0.5) * 8,
           y: mapped.y + (Math.random() - 0.5) * 8,
           vx: dx * 0.025 + (Math.random() - 0.5) * 0.25,
@@ -163,8 +193,8 @@ export default function InteractiveBackground({ variant = 'light', fixed = false
           life: 1,
           rgb: Math.random() > 0.35 ? palette.particlePrimary : palette.particleSecondary,
         });
-        if (trail.length > 26) {
-          trail.shift();
+        if (specks.length > 26) {
+          specks.shift();
         }
       }
     };
@@ -201,12 +231,33 @@ export default function InteractiveBackground({ variant = 'light', fixed = false
       if (!staticOnly) {
         const targetAlpha = pointer.active ? 1 : 0;
         pointer.glowAlpha += (targetAlpha - pointer.glowAlpha) * 0.09 * dt;
-        pointer.x += (pointer.targetX - pointer.x) * 0.1 * dt;
-        pointer.y += (pointer.targetY - pointer.y) * 0.1 * dt;
+        pointer.x += (pointer.targetX - pointer.x) * 0.11 * dt;
+        pointer.y += (pointer.targetY - pointer.y) * 0.11 * dt;
+        pointer.trailX += (pointer.targetX - pointer.trailX) * 0.042 * dt;
+        pointer.trailY += (pointer.targetY - pointer.trailY) * 0.042 * dt;
       }
 
-      // 1. Silky Crema Cursor Aura
+      // 1. Dual Liquid Crema Cursor Aura (Slow Trailing Nebula + Primary Spotlight)
       if (!staticOnly && pointer.glowAlpha > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = pointer.glowAlpha;
+
+        const nebulaGrad = ctx.createRadialGradient(
+          pointer.trailX,
+          pointer.trailY,
+          0,
+          pointer.trailX,
+          pointer.trailY,
+          palette.nebulaRadius,
+        );
+        nebulaGrad.addColorStop(0, palette.nebulaOuter);
+        nebulaGrad.addColorStop(0.5, palette.nebulaMid);
+        nebulaGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = nebulaGrad;
+        ctx.beginPath();
+        ctx.arc(pointer.trailX, pointer.trailY, palette.nebulaRadius, 0, Math.PI * 2);
+        ctx.fill();
+
         const outerGrad = ctx.createRadialGradient(
           pointer.x,
           pointer.y,
@@ -218,8 +269,6 @@ export default function InteractiveBackground({ variant = 'light', fixed = false
         outerGrad.addColorStop(0, palette.auraOuter);
         outerGrad.addColorStop(0.45, palette.auraMid);
         outerGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.save();
-        ctx.globalAlpha = pointer.glowAlpha;
         ctx.fillStyle = outerGrad;
         ctx.beginPath();
         ctx.arc(pointer.x, pointer.y, palette.auraRadius, 0, Math.PI * 2);
@@ -301,18 +350,18 @@ export default function InteractiveBackground({ variant = 'light', fixed = false
       }
 
       // 4. Delicate Cursor Motion Trail Specks (~0.75s fade)
-      for (let i = trail.length - 1; i >= 0; i -= 1) {
-        const t = trail[i];
-        t.x += t.vx * dt;
-        t.y += t.vy * dt;
-        t.life -= (dt * 16.667) / 750;
-        if (t.life <= 0) {
-          trail.splice(i, 1);
+      for (let i = specks.length - 1; i >= 0; i -= 1) {
+        const s = specks[i];
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.life -= (dt * 16.667) / 750;
+        if (s.life <= 0) {
+          specks.splice(i, 1);
           continue;
         }
-        ctx.fillStyle = rgba(t.rgb, t.life * 0.55);
+        ctx.fillStyle = rgba(s.rgb, s.life * 0.55);
         ctx.beginPath();
-        ctx.arc(t.x, t.y, t.size * (0.6 + t.life * 0.4), 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.size * (0.6 + s.life * 0.4), 0, Math.PI * 2);
         ctx.fill();
       }
 

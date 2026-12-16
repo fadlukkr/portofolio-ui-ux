@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Coffee, Menu, Moon, Sun, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 
 const navLinks = [
@@ -10,7 +10,13 @@ const navLinks = [
   { href: '#test', id: 'test', label: 'Test' },
 ];
 
-export default function Navbar() {
+const themeOptions = [
+  { id: 'light', label: 'Light', title: 'Light Mode', Icon: Sun },
+  { id: 'kopi', label: 'Kopi', title: 'Mode Kopi Link (Sesuai Warna UI Kit)', Icon: Coffee },
+  { id: 'dark', label: 'Dark', title: 'Dark Mode', Icon: Moon },
+];
+
+export default function Navbar({ theme = 'kopi', onChangeTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -45,6 +51,8 @@ export default function Navbar() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const logoVariant = theme === 'dark' ? 'light' : theme === 'light' || scrolled ? 'dark' : 'light';
+
   return (
     <>
       <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
@@ -57,7 +65,7 @@ export default function Navbar() {
               onClick={scrollToTop}
               aria-label="Kembali ke atas halaman Kopi Link"
             >
-              <BrandLogo variant={scrolled ? 'dark' : 'light'} size="sm" />
+              <BrandLogo variant={logoVariant} size="sm" />
             </button>
 
             <div className="navbar-links">
@@ -72,9 +80,32 @@ export default function Navbar() {
               ))}
             </div>
 
-            <a href="#prototype" className="nav-cta">
-              Prototype
-            </a>
+            <div className="navbar-actions">
+              <div className="theme-switcher" role="group" aria-label="Pilih tema tampilan">
+                {themeOptions.map((opt) => {
+                  const Icon = opt.Icon;
+                  const isActive = theme === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={`theme-btn ${isActive ? 'active' : ''}`}
+                      onClick={() => onChangeTheme?.(opt.id)}
+                      title={opt.title}
+                      aria-label={opt.title}
+                      aria-pressed={isActive}
+                    >
+                      <Icon size={14} />
+                      <span className="theme-btn-label">{opt.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <a href="#prototype" className="nav-cta">
+                Prototype
+              </a>
+            </div>
 
             <button
               type="button"
@@ -99,6 +130,26 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+
+          <div className="theme-switcher-mobile" role="group" aria-label="Pilih tema tampilan">
+            {themeOptions.map((opt) => {
+              const Icon = opt.Icon;
+              const isActive = theme === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`theme-btn ${isActive ? 'active' : ''}`}
+                  onClick={() => onChangeTheme?.(opt.id)}
+                  aria-label={opt.title}
+                  aria-pressed={isActive}
+                >
+                  <Icon size={14} />
+                  <span>{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </nav>
     </>

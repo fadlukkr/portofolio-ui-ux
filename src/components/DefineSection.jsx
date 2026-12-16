@@ -32,13 +32,13 @@ export default function DefineSection() {
           <Reveal>
             <div className="card" style={{ height: '100%' }}>
               <span className="card-eyebrow">Problem Statement</span>
-              <div className="quote-block" style={{ marginBottom: '1.25rem', fontSize: '1rem', color: '#2A180B' }}>
+              <div className="quote-block" style={{ marginBottom: '1.25rem', fontSize: '1rem', color: 'var(--color-text)' }}>
                 “{defineData.problemStatement}”
               </div>
-              <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#5C534D', marginBottom: '0.55rem' }}>
+              <div style={{ fontSize: '0.86rem', fontWeight: 800, color: 'var(--color-text-muted)', marginBottom: '0.55rem' }}>
                 6 Insight Utama Penyusun Problem Statement:
               </div>
-              <ul style={{ fontSize: '0.88rem', color: '#5C534D', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+              <ul style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                 {defineData.problemInsights.map((insight, idx) => (
                   <li key={idx}>{insight}</li>
                 ))}
@@ -49,10 +49,10 @@ export default function DefineSection() {
           <Reveal delay={100}>
             <div className="card" style={{ height: '100%' }}>
               <span className="card-eyebrow">How Might We (HMW)</span>
-              <p style={{ fontSize: '0.94rem', color: '#5C534D', marginBottom: '1rem' }}>
+              <p style={{ fontSize: '0.94rem', color: 'var(--color-text-muted)', marginBottom: '1rem' }}>
                 Lima pertanyaan peluang solusi yang menjembatani fase Define ke Ideate:
               </p>
-              <ol style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.94rem', color: '#2A180B' }}>
+              <ol style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.94rem', color: 'var(--color-text)' }}>
                 {ideateData.hmwGroups.map((hmw) => (
                   <li key={hmw.id}>
                     <strong>{hmw.label.split('·')[1]?.trim()}:</strong> {hmw.question}
@@ -161,10 +161,10 @@ export default function DefineSection() {
                       <div
                         key={cat.title}
                         style={{
-                          background: '#FAF7F4',
+                          background: 'var(--color-surface-sub)',
                           borderRadius: '14px',
                           padding: '1rem',
-                          border: '1px solid #DDD6CF',
+                          border: '1px solid var(--color-border)',
                           display: 'flex',
                           flexDirection: 'column',
                           gap: '0.65rem',
@@ -208,8 +208,8 @@ export default function DefineSection() {
                       <div
                         key={persona.code}
                         style={{
-                          background: '#FAF7F4',
-                          border: '1px solid #DDD6CF',
+                          background: 'var(--color-surface-sub)',
+                          border: '1px solid var(--color-border)',
                           borderRadius: '16px',
                           padding: '1.35rem',
                           display: 'flex',
@@ -221,24 +221,24 @@ export default function DefineSection() {
                           <div>
                             <span className="badge badge-espresso">{persona.code}</span>
                             <h4 style={{ fontSize: '1.15rem', marginTop: '0.4rem' }}>{persona.shop}</h4>
-                            <div style={{ fontSize: '0.85rem', color: '#5C534D', fontWeight: 600 }}>
+                            <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', fontWeight: 600 }}>
                               {persona.role} · {persona.location}
                             </div>
                           </div>
                         </div>
-                        <p style={{ fontSize: '0.89rem', color: '#5C534D' }}>{persona.bio}</p>
+                        <p style={{ fontSize: '0.89rem', color: 'var(--color-text-muted)' }}>{persona.bio}</p>
                         <div className="grid-2" style={{ gap: '0.85rem' }}>
                           <div>
-                            <strong style={{ fontSize: '0.82rem', color: '#2E7D4F' }}>Goals</strong>
-                            <ul style={{ fontSize: '0.84rem', color: '#2A180B', marginTop: '0.25rem' }}>
+                            <strong style={{ fontSize: '0.82rem', color: 'var(--color-positive)' }}>Goals</strong>
+                            <ul style={{ fontSize: '0.84rem', color: 'var(--color-text)', marginTop: '0.25rem' }}>
                               {persona.goals.map((g, i) => (
                                 <li key={i}>{g}</li>
                               ))}
                             </ul>
                           </div>
                           <div>
-                            <strong style={{ fontSize: '0.82rem', color: '#B93A2B' }}>Challenges</strong>
-                            <ul style={{ fontSize: '0.84rem', color: '#2A180B', marginTop: '0.25rem' }}>
+                            <strong style={{ fontSize: '0.82rem', color: 'var(--color-negative)' }}>Challenges</strong>
+                            <ul style={{ fontSize: '0.84rem', color: 'var(--color-text)', marginTop: '0.25rem' }}>
                               {persona.challenges.map((c, i) => (
                                 <li key={i}>{c}</li>
                               ))}
@@ -248,13 +248,14 @@ export default function DefineSection() {
                         <div
                           style={{
                             fontSize: '0.84rem',
-                            background: '#FFFFFF',
+                            background: 'var(--color-surface-elevated)',
                             padding: '0.65rem 0.85rem',
                             borderRadius: '10px',
-                            border: '1px solid #EFEAE5',
+                            border: '1px solid var(--color-border-subtle)',
                           }}
                         >
-                          <strong>Varian Menu:</strong> <span style={{ color: '#5C534D' }}>{persona.products}</span>
+                          <strong>Varian Menu:</strong>{' '}
+                          <span style={{ color: 'var(--color-text-muted)' }}>{persona.products}</span>
                         </div>
                       </div>
                     ))}
@@ -276,11 +277,11 @@ export default function DefineSection() {
                       <tbody>
                         {defineData.journeyStages.map((st) => (
                           <tr key={st.stage}>
-                            <td style={{ fontWeight: 800, color: '#8A5530', whiteSpace: 'nowrap' }}>{st.stage}</td>
+                            <td style={{ fontWeight: 800, color: 'var(--color-accent-text)', whiteSpace: 'nowrap' }}>{st.stage}</td>
                             <td>{st.activity}</td>
-                            <td style={{ color: '#5C534D' }}>{st.emotion}</td>
-                            <td style={{ color: '#B93A2B' }}>{st.painPoint}</td>
-                            <td style={{ color: '#2E7D4F', fontWeight: 600 }}>{st.opportunity}</td>
+                            <td style={{ color: 'var(--color-text-muted)' }}>{st.emotion}</td>
+                            <td style={{ color: 'var(--color-negative)' }}>{st.painPoint}</td>
+                            <td style={{ color: 'var(--color-positive)', fontWeight: 600 }}>{st.opportunity}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -303,14 +304,14 @@ export default function DefineSection() {
                         <tbody>
                           {defineData.competitiveAnalysis.rows.map((row) => (
                             <tr key={row.criterion}>
-                              <td style={{ fontWeight: 800, color: '#8A5530' }}>{row.criterion}</td>
+                              <td style={{ fontWeight: 800, color: 'var(--color-accent-text)' }}>{row.criterion}</td>
                               {row.values.map((val, i) => (
                                 <td
                                   key={i}
                                   style={
                                     i === 3
-                                      ? { background: '#FFF6DD', fontWeight: 600, color: '#2A180B' }
-                                      : { color: '#5C534D' }
+                                      ? { background: 'var(--color-highlight-cell-bg)', fontWeight: 600, color: 'var(--color-text)' }
+                                      : { color: 'var(--color-text-muted)' }
                                   }
                                 >
                                   {val}
@@ -321,7 +322,7 @@ export default function DefineSection() {
                         </tbody>
                       </table>
                     </div>
-                    <p style={{ fontSize: '0.84rem', color: '#7D746D', marginTop: '0.85rem' }}>
+                    <p style={{ fontSize: '0.84rem', color: 'var(--color-text-subtle)', marginTop: '0.85rem' }}>
                       {defineData.competitiveAnalysis.note}
                     </p>
                   </div>
@@ -335,7 +336,7 @@ export default function DefineSection() {
         <Reveal>
           <div className="card">
             <span className="card-eyebrow">Prioritas Masalah</span>
-            <p style={{ fontSize: '0.98rem', color: '#5C534D', marginBottom: '1rem' }}>
+            <p style={{ fontSize: '0.98rem', color: 'var(--color-text-muted)', marginBottom: '1rem' }}>
               Prioritas diarahkan pada fitur berdampak tertinggi (Highest Impact) yang langsung menjawab kendala lokasi berpindah
               dan katalog menu sebelum memperluasnya menjadi 34 layar prototipe lengkap.
             </p>
@@ -345,17 +346,17 @@ export default function DefineSection() {
                 <div
                   key={pr.title}
                   style={{
-                    background: '#FAF7F4',
+                    background: 'var(--color-surface-sub)',
                     borderRadius: '14px',
                     padding: '1.1rem',
-                    border: '1px solid #DDD6CF',
+                    border: '1px solid var(--color-border)',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 800, marginBottom: '0.4rem' }}>
-                    <CheckCircle2 size={17} color="#2E7D4F" />
+                    <CheckCircle2 size={17} color="var(--color-positive)" />
                     <span>{pr.title}</span>
                   </div>
-                  <p style={{ fontSize: '0.88rem', color: '#5C534D' }}>{pr.detail}</p>
+                  <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)' }}>{pr.detail}</p>
                 </div>
               ))}
             </div>

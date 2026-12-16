@@ -98,7 +98,7 @@ export default function IdeateSection({ onOpenLightbox }) {
               />
 
               {/* Concise Summary Below Live Embed */}
-              <div style={{ marginTop: '1.75rem', paddingTop: '1.5rem', borderTop: '1px solid #EFEAE5' }}>
+              <div style={{ marginTop: '1.75rem', paddingTop: '1.5rem', borderTop: '1px solid var(--color-border-subtle)' }}>
                 {activeHmwSummary ? (
                   <div>
                     <span className="badge badge-caramel" style={{ marginBottom: '0.6rem' }}>
@@ -110,12 +110,12 @@ export default function IdeateSection({ onOpenLightbox }) {
                         <div
                           key={idx}
                           style={{
-                            background: '#FAF7F4',
-                            border: '1px solid #DDD6CF',
+                            background: 'var(--color-surface-sub)',
+                            border: '1px solid var(--color-border)',
                             borderRadius: '12px',
                             padding: '0.75rem 0.95rem',
                             fontSize: '0.9rem',
-                            color: '#2A180B',
+                            color: 'var(--color-text)',
                           }}
                         >
                           {idea}
@@ -129,8 +129,8 @@ export default function IdeateSection({ onOpenLightbox }) {
                       <div
                         key={quad.title}
                         style={{
-                          background: '#FAF7F4',
-                          border: '1px solid #DDD6CF',
+                          background: 'var(--color-surface-sub)',
+                          border: '1px solid var(--color-border)',
                           borderRadius: '14px',
                           padding: '1rem',
                         }}
@@ -147,7 +147,7 @@ export default function IdeateSection({ onOpenLightbox }) {
                           <strong style={{ fontSize: '0.92rem' }}>{quad.title}</strong>
                           <span className={`badge ${quad.badgeClass}`}>{quad.badge}</span>
                         </div>
-                        <ul style={{ fontSize: '0.85rem', color: '#5C534D' }}>
+                        <ul style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
                           {quad.items.map((item, i) => (
                             <li key={i}>{item}</li>
                           ))}
@@ -160,12 +160,12 @@ export default function IdeateSection({ onOpenLightbox }) {
                 <div
                   style={{
                     marginTop: '1.25rem',
-                    background: '#FFF6DD',
-                    border: '1px solid #FDE8B0',
+                    background: 'var(--color-callout-bg)',
+                    border: '1px solid var(--color-callout-border)',
                     borderRadius: '14px',
                     padding: '1rem 1.25rem',
                     fontSize: '0.9rem',
-                    color: '#503608',
+                    color: 'var(--color-callout-text)',
                     display: 'flex',
                     gap: '0.65rem',
                     alignItems: 'flex-start',
@@ -239,7 +239,7 @@ export default function IdeateSection({ onOpenLightbox }) {
                         <div style={{ marginTop: '0.9rem' }}>
                           <span className="badge badge-espresso">{sk.role}</span>
                           <h4 style={{ fontSize: '1.08rem', marginTop: '0.45rem' }}>{sk.title}</h4>
-                          <p style={{ fontSize: '0.9rem', color: '#5C534D', marginTop: '0.35rem' }}>{sk.caption}</p>
+                          <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', marginTop: '0.35rem' }}>{sk.caption}</p>
                         </div>
                       </div>
                     ))}
@@ -248,7 +248,7 @@ export default function IdeateSection({ onOpenLightbox }) {
                   {showExplorationSketches && (
                     <div
                       className="grid-2"
-                      style={{ gap: '1.5rem', marginTop: '2rem', paddingTop: '1.75rem', borderTop: '1px solid #EFEAE5' }}
+                      style={{ gap: '1.5rem', marginTop: '2rem', paddingTop: '1.75rem', borderTop: '1px solid var(--color-border-subtle)' }}
                     >
                       {explorationSketches.map((sk, idx) => (
                         <div key={sk.id}>
@@ -269,7 +269,7 @@ export default function IdeateSection({ onOpenLightbox }) {
                           <div style={{ marginTop: '0.75rem' }}>
                             <span className="badge badge-caramel">{sk.role}</span>
                             <h4 style={{ fontSize: '1rem', marginTop: '0.4rem' }}>{sk.title}</h4>
-                            <p style={{ fontSize: '0.88rem', color: '#5C534D', marginTop: '0.3rem' }}>{sk.caption}</p>
+                            <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', marginTop: '0.3rem' }}>{sk.caption}</p>
                           </div>
                         </div>
                       ))}
@@ -337,7 +337,7 @@ export default function IdeateSection({ onOpenLightbox }) {
                 height={500}
               />
 
-              <p style={{ fontSize: '0.92rem', color: '#5C534D', marginTop: '1rem' }}>
+              <p style={{ fontSize: '0.92rem', color: 'var(--color-text-muted)', marginTop: '1rem' }}>
                 Flowchart dan Wireflow di file Figma <strong>KOpilink</strong> merinci jalur keputusan dari layar 01
                 hingga 20 beserta penandaan cabang peran Pembeli dan Penjual.
               </p>
@@ -406,7 +406,7 @@ export default function IdeateSection({ onOpenLightbox }) {
                       marginTop: '1rem',
                     }}
                   >
-                    <p style={{ fontSize: '0.92rem', color: '#5C534D', flex: '1 1 420px' }}>
+                    <p style={{ fontSize: '0.92rem', color: 'var(--color-text-muted)', flex: '1 1 420px' }}>
                       Diagram IA memetakan pemisahan navigasi <strong>4 tab Pembeli</strong> dan{' '}
                       <strong>5 tab Penjual</strong> dari 20 layar inti, yang pada versi Figma terbaru sudah dilengkapi
                       seluruh layar sekunder dan fitur HMW menjadi <strong>34 layar hi-fi terhubung penuh</strong>.
@@ -473,10 +473,10 @@ export default function IdeateSection({ onOpenLightbox }) {
                           alignItems: 'center',
                           justifyContent: 'space-between',
                           gap: '0.75rem',
-                          background: '#FAF7F4',
+                          background: 'var(--color-surface-sub)',
                           padding: '0.5rem 0.75rem',
                           borderRadius: '10px',
-                          border: '1px solid #EFEAE5',
+                          border: '1px solid var(--color-border-subtle)',
                           fontSize: '0.85rem',
                         }}
                       >
@@ -487,14 +487,14 @@ export default function IdeateSection({ onOpenLightbox }) {
                               height: '22px',
                               borderRadius: '6px',
                               background: c.hex,
-                              border: '1px solid rgba(42,24,11,0.18)',
+                              border: '1px solid var(--color-border-strong)',
                               flexShrink: 0,
                             }}
                           />
                           <strong>{c.token}</strong>
-                          <span style={{ color: '#7D746D' }}>{c.hex}</span>
+                          <span style={{ color: 'var(--color-text-subtle)' }}>{c.hex}</span>
                         </div>
-                        <span style={{ color: '#5C534D', textAlign: 'right' }}>{c.role}</span>
+                        <span style={{ color: 'var(--color-text-muted)', textAlign: 'right' }}>{c.role}</span>
                       </div>
                     ))}
                   </div>
@@ -510,10 +510,10 @@ export default function IdeateSection({ onOpenLightbox }) {
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center',
-                          background: '#FAF7F4',
+                          background: 'var(--color-surface-sub)',
                           padding: '0.75rem 0.9rem',
                           borderRadius: '10px',
-                          border: '1px solid #EFEAE5',
+                          border: '1px solid var(--color-border-subtle)',
                         }}
                       >
                         <div>
@@ -525,14 +525,14 @@ export default function IdeateSection({ onOpenLightbox }) {
                           >
                             {t.style}
                           </div>
-                          <div style={{ fontSize: '0.8rem', color: '#7D746D' }}>{t.font}</div>
+                          <div style={{ fontSize: '0.8rem', color: 'var(--color-text-subtle)' }}>{t.font}</div>
                         </div>
                         <span className="badge badge-espresso">{t.spec}</span>
                       </div>
                     ))}
                   </div>
 
-                  <p style={{ fontSize: '0.88rem', color: '#5C534D', marginTop: '1rem' }}>
+                  <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', marginTop: '1rem' }}>
                     Terhubung langsung ke frame <code>Koplink-Main 1</code> pada file Figma{' '}
                     <strong>UI-Kit-Design-Kopi-Link</strong> (Mobile 440×956 · 34 layar · 278 interaksi prototype).
                   </p>

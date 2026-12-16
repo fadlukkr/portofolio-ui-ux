@@ -113,8 +113,8 @@ export default function EmpathizeSection() {
                       <div
                         key={item.code}
                         style={{
-                          background: '#FAF7F4',
-                          border: '1px solid #DDD6CF',
+                          background: 'var(--color-surface-sub)',
+                          border: '1px solid var(--color-border)',
                           borderRadius: '16px',
                           padding: '1.35rem',
                           display: 'flex',
@@ -130,13 +130,13 @@ export default function EmpathizeSection() {
                           <span className="badge badge-caramel">{item.hours}</span>
                         </div>
 
-                        <p style={{ fontSize: '0.88rem', color: '#5C534D' }}>
+                        <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)' }}>
                           <strong>Profil:</strong> {item.profile}
                           <br />
                           <strong>Lokasi:</strong> {item.location}
                         </p>
 
-                        <ul style={{ fontSize: '0.9rem', color: '#2A180B', lineHeight: 1.55 }}>
+                        <ul style={{ fontSize: '0.9rem', color: 'var(--color-text)', lineHeight: 1.55 }}>
                           {item.findings.map((f, idx) => (
                             <li key={idx} style={{ marginBottom: '0.25rem' }}>
                               {f}
@@ -147,7 +147,7 @@ export default function EmpathizeSection() {
                         <div className="quote-block" style={{ marginTop: 'auto' }}>
                           <MessageSquareQuote
                             size={14}
-                            style={{ display: 'inline', marginRight: '0.35rem', color: '#8A5530' }}
+                            style={{ display: 'inline', marginRight: '0.35rem', color: 'var(--color-accent-text)' }}
                           />
                           {item.quote}
                         </div>
@@ -179,19 +179,19 @@ export default function EmpathizeSection() {
                                       <Check size={14} />
                                     </span>
                                   ) : (
-                                    <span style={{ color: '#B3AAA2' }} aria-label="Tidak">
+                                    <span style={{ color: 'var(--color-text-subtle)' }} aria-label="Tidak">
                                       <Minus size={14} />
                                     </span>
                                   )}
                                 </td>
                               ))}
-                              <td style={{ color: '#5C534D' }}>{row.pattern}</td>
+                              <td style={{ color: 'var(--color-text-muted)' }}>{row.pattern}</td>
                             </tr>
                           ))}
                         </tbody>
                       </table>
                     </div>
-                    <p style={{ fontSize: '0.84rem', color: '#7D746D', marginTop: '0.85rem' }}>
+                    <p style={{ fontSize: '0.84rem', color: 'var(--color-text-subtle)', marginTop: '0.85rem' }}>
                       Catatan verifikasi sumber: Narasumber 2 (Teman Coffee) belum menyebut penggunaan QRIS dalam catatan
                       wawancara.
                     </p>
@@ -212,9 +212,9 @@ export default function EmpathizeSection() {
               </h3>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {empathizeData.methodology.map((item) => (
-                  <li key={item.title} style={{ color: '#2A180B' }}>
+                  <li key={item.title} style={{ color: 'var(--color-text)' }}>
                     <strong>{item.title}:</strong>{' '}
-                    <span style={{ color: '#5C534D' }}>{item.detail}</span>
+                    <span style={{ color: 'var(--color-text-muted)' }}>{item.detail}</span>
                   </li>
                 ))}
               </ul>
@@ -230,8 +230,8 @@ export default function EmpathizeSection() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
                 {empathizeData.keyInsights.map((ins) => (
                   <div key={ins.label}>
-                    <div style={{ fontWeight: 800, color: '#8A5530', fontSize: '0.95rem' }}>{ins.label}</div>
-                    <p style={{ fontSize: '0.92rem', color: '#5C534D' }}>{ins.text}</p>
+                    <div style={{ fontWeight: 800, color: 'var(--color-accent-text)', fontSize: '0.95rem' }}>{ins.label}</div>
+                    <p style={{ fontSize: '0.92rem', color: 'var(--color-text-muted)' }}>{ins.text}</p>
                   </div>
                 ))}
               </div>

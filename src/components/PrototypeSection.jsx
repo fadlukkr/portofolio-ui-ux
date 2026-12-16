@@ -31,7 +31,8 @@ const roleFilters = [
   { id: 'Penjual', label: 'Penjual (12)' },
 ];
 
-export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpenLightbox }) {
+export default function PrototypeSection({ theme = 'kopi', activeScreenId, onSelectScreen, onOpenLightbox }) {
+  const isLightMode = theme === 'light';
   const [protoMode, setProtoMode] = useState('redesign');
   const [history, setHistory] = useState(['00']);
   const [roleFilter, setRoleFilter] = useState('ALL');
@@ -89,7 +90,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
 
   return (
     <section id="prototype" className="section section-dark">
-      <InteractiveBackground variant="dark" />
+      <InteractiveBackground variant={isLightMode ? 'light' : 'dark'} />
       <div className="container">
         <Reveal>
           <div className="section-header" style={{ marginBottom: '2.25rem' }}>
@@ -141,7 +142,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                 directUrl={figmaProtoDirectUrl}
                 title={`Layar ${currentScreen.id} · ${currentScreen.title} (${currentScreen.role})`}
                 subtitle={currentScreen.description}
-                dark
+                dark={!isLightMode}
                 badgeLabel="Figma Prototype"
                 height={null}
                 viewportClassName="figma-proto-viewport"
@@ -163,7 +164,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                     <span className="badge badge-caramel" style={{ marginBottom: '0.45rem' }}>
                       <Smartphone size={14} /> Node Figma Aktif: {currentScreen.figmaNodeId} · Mode {currentScreen.role}
                     </span>
-                    <div style={{ fontSize: '0.94rem', color: '#FDE8B0' }}>
+                    <div style={{ fontSize: '0.94rem', color: 'var(--band-text-accent)' }}>
                       <strong>Alasan Desain:</strong> {currentScreen.designDecision}
                     </div>
                   </div>
@@ -194,12 +195,12 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                     flexDirection: 'column',
                     gap: '1rem',
                     paddingTop: '0.75rem',
-                    borderTop: '1px solid rgba(253,232,176,0.14)',
+                    borderTop: '1px solid var(--band-border)',
                   }}
                 >
                   {guidedScenarios.map((scenario) => (
                     <div key={scenario.id}>
-                      <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'rgba(255,255,255,0.86)' }}>
+                      <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--band-text-muted)' }}>
                         {scenario.label}
                       </div>
                       <div className="proto-step-list">
@@ -351,17 +352,17 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                   </div>
                 </div>
 
-                <h3 style={{ fontSize: '1.75rem', color: '#FFFFFF', marginBottom: '0.65rem' }}>
+                <h3 style={{ fontSize: '1.75rem', color: 'var(--band-text)', marginBottom: '0.65rem' }}>
                   {currentScreen.title}
                 </h3>
-                <p style={{ color: 'rgba(255,255,255,0.82)', marginBottom: '1.15rem', fontSize: '0.98rem' }}>
+                <p style={{ color: 'var(--band-text-muted)', marginBottom: '1.15rem', fontSize: '0.98rem' }}>
                   {currentScreen.description}
                 </p>
 
                 <div
                   style={{
-                    background: 'rgba(232, 169, 42, 0.12)',
-                    border: '1px solid rgba(232, 169, 42, 0.3)',
+                    background: 'var(--proto-decision-bg)',
+                    border: '1px solid var(--proto-decision-border)',
                     borderRadius: '14px',
                     padding: '0.95rem 1.1rem',
                     marginBottom: '1rem',
@@ -373,26 +374,28 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                       fontWeight: 800,
                       textTransform: 'uppercase',
                       letterSpacing: '0.07em',
-                      color: '#E8A92A',
+                      color: 'var(--proto-decision-label)',
                       marginBottom: '0.25rem',
                     }}
                   >
                     Alasan Keputusan Desain
                   </div>
-                  <p style={{ fontSize: '0.9rem', color: '#FDE8B0' }}>{currentScreen.designDecision}</p>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--proto-decision-text)' }}>
+                    {currentScreen.designDecision}
+                  </p>
                 </div>
 
                 {protoMode === 'redesign' && (
                   <div
                     style={{
-                      background: 'rgba(46, 125, 79, 0.16)',
-                      border: '1px solid rgba(227, 242, 232, 0.22)',
+                      background: 'var(--proto-active-bg)',
+                      border: '1px solid var(--proto-active-border)',
                       borderRadius: '14px',
                       padding: '0.8rem 1rem',
                       marginBottom: '1.35rem',
                       fontSize: '0.84rem',
                       lineHeight: 1.55,
-                      color: '#E3F2E8',
+                      color: 'var(--proto-active-text)',
                     }}
                   >
                     <strong>Mode Interaktif Aktif:</strong> Tombol aksi, navbar Pembeli &amp; Penjual (ikon cangkir kopi),
@@ -403,7 +406,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
                   {guidedScenarios.map((scenario) => (
                     <div key={scenario.id}>
-                      <div style={{ fontSize: '0.86rem', fontWeight: 700, color: 'rgba(255,255,255,0.86)' }}>
+                      <div style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--band-text-muted)' }}>
                         {scenario.label}
                       </div>
                       <div className="proto-step-list">
@@ -434,7 +437,9 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
         <Reveal delay={100}>
           <div style={{ marginTop: '3rem' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-              <h3 style={{ fontSize: '1.25rem', color: '#FFFFFF' }}>Galeri Seluruh 34 Layar (Sinkron Node Figma)</h3>
+              <h3 style={{ fontSize: '1.25rem', color: 'var(--band-text)' }}>
+                Galeri Seluruh 34 Layar (Sinkron Node Figma)
+              </h3>
               <div className="tab-bar tab-bar-dark" style={{ marginBottom: 0 }}>
                 {roleFilters.map((rf) => (
                   <button

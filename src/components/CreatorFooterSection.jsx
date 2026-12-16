@@ -25,13 +25,13 @@ export default function CreatorFooterSection() {
                 />
               </div>
 
-              <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 1.95rem)', color: '#1E1109' }}>
+              <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 1.95rem)', color: 'var(--color-text)' }}>
                 {creatorProfile.name}
               </h3>
-              <p style={{ fontSize: '1.02rem', color: '#8A5530', fontWeight: 700, marginTop: '0.3rem' }}>
+              <p style={{ fontSize: '1.02rem', color: 'var(--color-accent-text)', fontWeight: 700, marginTop: '0.3rem' }}>
                 {creatorProfile.subtitle}
               </p>
-              <p style={{ maxWidth: '600px', margin: '0.85rem auto 1.75rem', color: '#5C534D', fontSize: '0.96rem' }}>
+              <p style={{ maxWidth: '600px', margin: '0.85rem auto 1.75rem', color: 'var(--color-text-muted)', fontSize: '0.96rem' }}>
                 {creatorProfile.description}
               </p>
 
@@ -40,8 +40,8 @@ export default function CreatorFooterSection() {
                   <div
                     key={item.label}
                     style={{
-                      background: '#FAF8F5',
-                      border: '1px solid rgba(42, 24, 11, 0.08)',
+                      background: 'var(--color-surface-sub)',
+                      border: '1px solid var(--color-border)',
                       borderRadius: '16px',
                       padding: '1rem',
                       textAlign: 'center',
@@ -53,13 +53,13 @@ export default function CreatorFooterSection() {
                         fontWeight: 700,
                         textTransform: 'uppercase',
                         letterSpacing: '0.08em',
-                        color: '#7D746D',
+                        color: 'var(--color-text-subtle)',
                         marginBottom: '0.25rem',
                       }}
                     >
                       {item.label}
                     </div>
-                    <div style={{ fontWeight: 800, fontSize: '0.98rem', color: '#1E1109' }}>{item.value}</div>
+                    <div style={{ fontWeight: 800, fontSize: '0.98rem', color: 'var(--color-text)' }}>{item.value}</div>
                   </div>
                 ))}
               </div>
