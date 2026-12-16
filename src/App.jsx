@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import InteractiveBackground from './components/InteractiveBackground';
 import Navbar from './components/Navbar';
-import OpeningIntro from './components/OpeningIntro';
+import OpeningCover from './components/OpeningCover';
 import HeroSection from './components/HeroSection';
 import OverviewSection from './components/OverviewSection';
 import EmpathizeSection from './components/EmpathizeSection';
@@ -28,12 +28,6 @@ function getInitialTheme() {
 
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
-  const [introDone, setIntroDone] = useState(() => {
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-    return false;
-  });
   const [activeProtoScreen, setActiveProtoScreen] = useState('00');
   const [lightboxItems, setLightboxItems] = useState([]);
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -64,7 +58,6 @@ export default function App() {
 
   return (
     <div>
-      {!introDone && <OpeningIntro theme={theme} onComplete={() => setIntroDone(true)} />}
       <div className="ambient-aurora-bg" aria-hidden="true">
         <span className="aurora-orb orb-1" />
         <span className="aurora-orb orb-2" />
@@ -72,7 +65,8 @@ export default function App() {
       </div>
       <InteractiveBackground variant={bgVariant} fixed />
       <Navbar theme={theme} onChangeTheme={setTheme} />
-      <main className={`site-main ${introDone ? 'intro-ready' : 'intro-pending'}`}>
+      <main className="site-main">
+        <OpeningCover theme={theme} />
         <HeroSection theme={theme} onSelectScreen={setActiveProtoScreen} />
         <OverviewSection theme={theme} />
         <EmpathizeSection />
