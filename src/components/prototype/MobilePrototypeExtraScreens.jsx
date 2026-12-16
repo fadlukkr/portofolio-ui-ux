@@ -654,8 +654,8 @@ export function renderExtraScreen(screenId, ctx) {
             >
               <Check size={12} /> Tunai
             </button>
-            <button type="button" className="kl-link-sm" style={{ marginLeft: 'auto' }} onClick={() => go('28')}>
-              Lihat Info QRIS →
+            <button type="button" className="kl-link-sm" style={{ marginLeft: 'auto' }} onClick={() => go('33')}>
+              Kelola QRIS →
             </button>
           </div>
         </div>
@@ -1063,7 +1063,7 @@ export function renderExtraScreen(screenId, ctx) {
         <div className="kl-label" style={{ marginBottom: '6px' }}>Akun &amp; Pembayaran</div>
         <div className="kl-card" style={{ padding: 0, overflow: 'hidden', marginBottom: '12px' }}>
           {[
-            { icon: QrCode, label: 'Info QRIS & pembayaran lapak', action: () => go('28') },
+            { icon: QrCode, label: 'Info QRIS & pembayaran lapak', action: () => go('33') },
             { icon: Lock, label: 'Ubah kata sandi akun', action: () => go('21') },
             { icon: HelpCircle, label: 'Pusat bantuan UMKM Kopi Link', action: () => go('19') },
           ].map((row, idx) => {
@@ -1200,106 +1200,255 @@ export function renderExtraScreen(screenId, ctx) {
   }
 
   // 32: Bagikan & Promo Lapak
-  const shareStatusBadge = sellerStatus === 'Tutup' ? 'TUTUP SEMENTARA' : sellerStatus === 'Pindah' ? 'SEDANG PINDAH' : 'BUKA HARI INI';
-  const menuSummary = menus.slice(0, 3).map((m) => `${m.name} ${m.price}`).join(' · ');
-  const promoCaption = `Lagi di sekitar ${sellerArea} Madiun? ${stallName} sudah buka sampai jam 22.00! Cek lokasi real-time & menu kami di Kopi Link.`;
+  if (screenId === '32') {
+    const shareStatusBadge = sellerStatus === 'Tutup' ? 'TUTUP SEMENTARA' : sellerStatus === 'Pindah' ? 'SEDANG PINDAH' : 'BUKA HARI INI';
+    const menuSummary = menus.slice(0, 3).map((m) => `${m.name} ${m.price}`).join(' · ');
+    const promoCaption = `Lagi di sekitar ${sellerArea} Madiun? ${stallName} sudah buka sampai jam 22.00! Cek lokasi real-time & menu kami di Kopi Link.`;
 
+    return (
+      <div className="kl-scroll">
+        <div className="kl-topbar">
+          <div className="kl-topbar-left">
+            <button type="button" className="kl-icon-btn" aria-label="Kembali" onClick={() => go('20')}>
+              <ChevronLeft size={18} />
+            </button>
+            <h2 className="kl-title-md">Bagikan Lapak</h2>
+          </div>
+        </div>
+
+        <div
+          style={{
+            background: 'linear-gradient(155deg, #4B2B15 0%, #2A180B 100%)',
+            borderRadius: '18px',
+            padding: '13px',
+            color: '#FFFFFF',
+            marginBottom: '11px',
+            boxShadow: '0 10px 24px rgba(42, 24, 11, 0.22)',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '9.5px', fontWeight: 800, color: '#FDE8B0', letterSpacing: '0.05em' }}>
+              <KopiPinLogo size={20} /> KOPI LINK MADIUN
+            </span>
+            <span className="kl-pill-status kl-pill-open" style={{ fontSize: '9.5px' }}>● {shareStatusBadge}</span>
+          </div>
+
+          <div style={{ fontSize: '20px', fontWeight: 900, fontFamily: 'var(--font-lato)', lineHeight: 1.15 }}>
+            {stallName}
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '10.5px', color: '#EBD6C2', margin: '4px 0 9px' }}>
+            <Star size={11} fill="#E8A92A" color="#E8A92A" /> 4,8 (210 ulasan) · {sellerArea} Madiun
+          </div>
+
+          <div style={{ background: 'rgba(255,255,255,0.08)', borderRadius: '10px', padding: '8px 10px', marginBottom: '8px' }}>
+            <div style={{ fontSize: '9px', fontWeight: 800, color: '#E8A92A', letterSpacing: '0.06em', marginBottom: '2px' }}>
+              MENU ANDALAN
+            </div>
+            <div style={{ fontSize: '10.5px', color: '#FAF7F4' }}>{menuSummary}</div>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '10px', color: '#D9B391' }}>
+            <MapPin size={11} /> Lacak lokasi real-time kami di aplikasi Kopi Link
+          </div>
+        </div>
+
+        <div className="kl-card" style={{ marginBottom: '10px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }}>
+            <strong style={{ fontSize: '11.5px', color: '#8A5530' }}>Caption otomatis siap pakai</strong>
+            <button
+              type="button"
+              onClick={() => {
+                if (navigator.clipboard) navigator.clipboard.writeText(promoCaption).catch(() => {});
+                notify('Caption promo disalin ke clipboard!');
+              }}
+              style={{ background: '#F7EEE6', border: 'none', borderRadius: '999px', padding: '3px 9px', fontSize: '10px', fontWeight: 800, color: '#8A5530', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+            >
+              <Copy size={10} /> Salin
+            </button>
+          </div>
+          <p style={{ fontSize: '10.5px', color: '#3F2412', lineHeight: 1.4 }}>{promoCaption}</p>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '7px', marginBottom: '10px' }}>
+          {[
+            { icon: Camera, label: 'IG Story', msg: 'Poster siap diunggah ke Instagram Story!' },
+            { icon: MessageSquare, label: 'WhatsApp', msg: 'Membuka pratinjau status & grup WhatsApp!' },
+            { icon: Link2, label: 'Salin Link', msg: 'Tautan lapak Kopi Link disalin!' },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.label}
+                type="button"
+                className="kl-card kl-card-click"
+                style={{ textAlign: 'center', padding: '8px 4px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px' }}
+                onClick={() => notify(item.msg)}
+              >
+                <Icon size={15} color="#8A5530" />
+                <span style={{ fontSize: '10.5px', fontWeight: 700 }}>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <button
+            type="button"
+            className="kl-btn kl-btn-primary"
+            onClick={() => go('16', `Poster & caption promo ${stallName} siap dibagikan!`)}
+          >
+            <Share2 size={14} /> Bagikan Sekarang
+          </button>
+          <button type="button" className="kl-btn kl-btn-outline" onClick={() => go('31')}>
+            Kelola Katalog Menu
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // 33: Kelola QRIS Lapak (Khusus Penjual)
   return (
     <div className="kl-scroll">
       <div className="kl-topbar">
         <div className="kl-topbar-left">
-          <button type="button" className="kl-icon-btn" aria-label="Kembali" onClick={() => go('20')}>
+          <button type="button" className="kl-icon-btn" aria-label="Kembali" onClick={() => go('30')}>
             <ChevronLeft size={18} />
           </button>
-          <h2 className="kl-title-md">Bagikan Lapak</h2>
+          <h2 className="kl-title-md">QRIS Lapak</h2>
         </div>
+        <span className={`kl-pill-status ${acceptsQris ? 'kl-pill-open' : 'kl-pill-tutup'}`}>
+          ● {acceptsQris ? 'QRIS Aktif' : 'Nonaktif'}
+        </span>
       </div>
 
-      <div
-        style={{
-          background: 'linear-gradient(155deg, #4B2B15 0%, #2A180B 100%)',
-          borderRadius: '18px',
-          padding: '13px',
-          color: '#FFFFFF',
-          marginBottom: '11px',
-          boxShadow: '0 10px 24px rgba(42, 24, 11, 0.22)',
-        }}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '9.5px', fontWeight: 800, color: '#FDE8B0', letterSpacing: '0.05em' }}>
-            <KopiPinLogo size={20} /> KOPI LINK MADIUN
-          </span>
-          <span className="kl-pill-status kl-pill-open" style={{ fontSize: '9.5px' }}>● {shareStatusBadge}</span>
+      <div className="kl-card" style={{ padding: 0, overflow: 'hidden', marginBottom: '10px' }}>
+        <div style={{ background: '#F7EEE6', padding: '7px 11px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '10px' }}>
+          <strong style={{ color: '#8A5530', letterSpacing: '0.04em' }}>QRIS STATIS PENJUAL</strong>
+          <span style={{ color: '#5C534D' }}>Siap dipindai</span>
         </div>
-
-        <div style={{ fontSize: '20px', fontWeight: 900, fontFamily: 'var(--font-lato)', lineHeight: 1.15 }}>
-          {stallName}
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '10.5px', color: '#EBD6C2', margin: '4px 0 9px' }}>
-          <Star size={11} fill="#E8A92A" color="#E8A92A" /> 4,8 (210 ulasan) · {sellerArea} Madiun
-        </div>
-
-        <div style={{ background: 'rgba(255,255,255,0.08)', borderRadius: '10px', padding: '8px 10px', marginBottom: '8px' }}>
-          <div style={{ fontSize: '9px', fontWeight: 800, color: '#E8A92A', letterSpacing: '0.06em', marginBottom: '2px' }}>
-            MENU ANDALAN
+        <div style={{ padding: '12px', textAlign: 'center' }}>
+          <div style={{ display: 'inline-block', padding: '9px', borderRadius: '14px', border: '1px solid #E5DDD5', background: '#FFFFFF' }}>
+            <QrisMatrixGraphic />
           </div>
-          <div style={{ fontSize: '10.5px', color: '#FAF7F4' }}>{menuSummary}</div>
-        </div>
+          <div style={{ fontWeight: 900, fontSize: '12.5px', marginTop: '7px' }}>
+            {stallName.toUpperCase()} MADIUN
+          </div>
+          <div style={{ fontSize: '10px', color: '#7D746D', marginBottom: '9px' }}>NMID: ID1026000514820</div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '10px', color: '#D9B391' }}>
-          <MapPin size={11} /> Lacak lokasi real-time kami di aplikasi Kopi Link
-        </div>
-      </div>
-
-      <div className="kl-card" style={{ marginBottom: '10px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }}>
-          <strong style={{ fontSize: '11.5px', color: '#8A5530' }}>Caption otomatis siap pakai</strong>
-          <button
-            type="button"
-            onClick={() => {
-              if (navigator.clipboard) navigator.clipboard.writeText(promoCaption).catch(() => {});
-              notify('Caption promo disalin ke clipboard!');
-            }}
-            style={{ background: '#F7EEE6', border: 'none', borderRadius: '999px', padding: '3px 9px', fontSize: '10px', fontWeight: 800, color: '#8A5530', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-          >
-            <Copy size={10} /> Salin
-          </button>
-        </div>
-        <p style={{ fontSize: '10.5px', color: '#3F2412', lineHeight: 1.4 }}>{promoCaption}</p>
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '7px', marginBottom: '10px' }}>
-        {[
-          { icon: Camera, label: 'IG Story', msg: 'Poster siap diunggah ke Instagram Story!' },
-          { icon: MessageSquare, label: 'WhatsApp', msg: 'Membuka pratinjau status & grup WhatsApp!' },
-          { icon: Link2, label: 'Salin Link', msg: 'Tautan lapak Kopi Link disalin!' },
-        ].map((item) => {
-          const Icon = item.icon;
-          return (
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
             <button
-              key={item.label}
               type="button"
-              className="kl-card kl-card-click"
-              style={{ textAlign: 'center', padding: '8px 4px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px' }}
-              onClick={() => notify(item.msg)}
+              onClick={() => notify(`Poster QRIS statis ${stallName} disimpan ke galeri!`)}
+              style={{
+                height: '33px',
+                borderRadius: '10px',
+                border: '1px solid #D9B391',
+                background: '#F7EEE6',
+                color: '#8A5530',
+                fontWeight: 800,
+                fontSize: '11px',
+                cursor: 'pointer',
+              }}
             >
-              <Icon size={15} color="#8A5530" />
-              <span style={{ fontSize: '10.5px', fontWeight: 700 }}>{item.label}</span>
+              Unduh QRIS
             </button>
-          );
-        })}
+            <button
+              type="button"
+              onClick={() => notify('QRIS ditampilkan dengan kecerahan layar penuh untuk pembeli!')}
+              style={{
+                height: '33px',
+                borderRadius: '10px',
+                border: '1px solid #FDE8B0',
+                background: '#FFF6DD',
+                color: '#78510C',
+                fontWeight: 800,
+                fontSize: '11px',
+                cursor: 'pointer',
+              }}
+            >
+              Layar Penuh
+            </button>
+          </div>
+        </div>
       </div>
+
+      <div className="kl-card" style={{ padding: 0, overflow: 'hidden', marginBottom: '10px' }}>
+        {[
+          {
+            title: 'Terima pembayaran QRIS',
+            sub: 'Tampil aktif di halaman lapak pembeli',
+            checked: acceptsQris,
+            toggle: () => {
+              setAcceptsQris((p) => {
+                notify(!p ? 'Pembayaran QRIS diaktifkan di profil lapak.' : 'Pembayaran QRIS dinonaktifkan sementara.');
+                return !p;
+              });
+            },
+          },
+          {
+            title: 'Terima pembayaran Tunai',
+            sub: 'Ingatkan pembeli menyiapkan uang pas',
+            checked: acceptsCash,
+            toggle: () => {
+              setAcceptsCash((p) => {
+                notify(!p ? 'Pembayaran Tunai diaktifkan.' : 'Pembayaran Tunai dimatikan.');
+                return !p;
+              });
+            },
+          },
+        ].map((row, idx) => (
+          <div
+            key={row.title}
+            style={{
+              padding: '9px 11px',
+              borderTop: idx === 0 ? 'none' : '1px solid #EFEAE5',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '8px',
+            }}
+          >
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '11.5px' }}>{row.title}</div>
+              <div style={{ fontSize: '10px', color: '#5C534D' }}>{row.sub}</div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={row.checked}
+              className="kl-switch"
+              style={{ background: row.checked ? '#8A5530' : '#B3AAA2', flexShrink: 0 }}
+              onClick={row.toggle}
+            >
+              <span className="kl-switch-knob" style={{ transform: row.checked ? 'translateX(18px)' : 'translateX(0)' }} />
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        className="kl-note-box kl-card-click"
+        style={{ alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}
+        onClick={() => go('16')}
+      >
+        <span style={{ display: 'flex', alignItems: 'flex-start', gap: '7px' }}>
+          <Info size={14} color="#78510C" style={{ flexShrink: 0, marginTop: '1px' }} />
+          <span>
+            <strong style={{ display: 'block' }}>Catatan tunai untuk pembeli:</strong>
+            <span>Tidak ada kembalian untuk uang 100rb.</span>
+          </span>
+        </span>
+        <span style={{ fontWeight: 800, color: '#8A5530', fontSize: '11px', whiteSpace: 'nowrap' }}>Ubah &gt;</span>
+      </button>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-        <button
-          type="button"
-          className="kl-btn kl-btn-primary"
-          onClick={() => go('16', `Poster & caption promo ${stallName} siap dibagikan!`)}
-        >
-          <Share2 size={14} /> Bagikan Sekarang
+        <button type="button" className="kl-btn kl-btn-primary" onClick={() => go('26', 'Pilih gambar QRIS terbaru lapak!')}>
+          Unggah / Ganti Gambar QRIS
         </button>
-        <button type="button" className="kl-btn kl-btn-outline" onClick={() => go('31')}>
-          Kelola Katalog Menu
+        <button type="button" className="kl-btn kl-btn-outline" onClick={() => go('32')}>
+          <Share2 size={14} /> Bagikan Poster &amp; QRIS Lapak
         </button>
       </div>
     </div>

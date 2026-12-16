@@ -12,7 +12,7 @@ export const FIGMA_FILES = {
   uikit: {
     key: 'LgE8nOFTXLCg2OnhcBbaxh',
     slug: 'UI-Kit-Design-Kopi-Link',
-    title: 'UI-Kit-Design-Kopi-Link (UI Kit & 33 Layar Hi-Fi)',
+    title: 'UI-Kit-Design-Kopi-Link (UI Kit & 34 Layar Hi-Fi)',
   },
 };
 
@@ -231,11 +231,11 @@ export const uiKitFigmaBoards = [
   },
   {
     id: 'ui-kit-canvas',
-    label: 'Kanvas 33 Layar (Page 1)',
+    label: 'Kanvas 34 Layar (Page 1)',
     nodeId: '0-1',
     file: FIGMA_FILES.uikit,
-    title: 'Kanvas Penuh UI Kit & 33 Layar Hi-Fi',
-    subtitle: 'Tampilan keseluruhan UI Kit bersama 33 layar Pembeli & Penjual (273 interaksi prototype terverifikasi).',
+    title: 'Kanvas Penuh UI Kit & 34 Layar Hi-Fi',
+    subtitle: 'Tampilan keseluruhan UI Kit bersama 34 layar Pembeli & Penjual (278 interaksi prototype terverifikasi).',
   },
 ];
 
@@ -273,4 +273,5 @@ export const prototypeNodeIds = {
   '30': '293-297',
   '31': '293-379',
   '32': '293-380',
+  '33': '332-12',
 };

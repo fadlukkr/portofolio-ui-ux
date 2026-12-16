@@ -26,7 +26,7 @@ const sourceFigmaLinks = [
     url: buildFigmaDesignUrl(FIGMA_FILES.flow, '0-1'),
   },
   {
-    label: '3. UI Kit & 33 Layar Prototype',
+    label: '3. UI Kit & 34 Layar Prototype',
     url: buildFigmaDesignUrl(FIGMA_FILES.uikit, '0-1'),
   },
 ];

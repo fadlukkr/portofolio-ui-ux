@@ -10,7 +10,7 @@ export default function TestSection() {
           <div className="section-header">
             <h2 className="section-title">5. Test & Evaluasi</h2>
             <p className="section-subtitle">
-              Audit kualitas lintas 33 layar, 273 interaksi prototype &amp; UI Kit sebelum uji lapangan, disertai 5 skenario
+              Audit kualitas lintas 34 layar, 278 interaksi prototype &amp; UI Kit sebelum uji lapangan, disertai 5 skenario
               tugas Usability Testing untuk memvalidasi alur Pembeli dan Penjual secara objektif.
             </p>
           </div>
@@ -118,7 +118,7 @@ export default function TestSection() {
               <span className="card-eyebrow">
                 <Wrench size={15} /> Hasil & Perbaikan (Before vs After)
               </span>
-              <h3 style={{ fontSize: '1.35rem', marginBottom: '1.15rem' }}>Iterasi UI Kit & 33 Layar</h3>
+              <h3 style={{ fontSize: '1.35rem', marginBottom: '1.15rem' }}>Iterasi UI Kit & 34 Layar</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {testingData.beforeAfterImprovements.map((imp) => (
                   <div

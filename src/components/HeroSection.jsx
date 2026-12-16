@@ -57,7 +57,7 @@ export default function HeroSection({ onSelectScreen }) {
 
           <div className="hero-actions">
             <a href="#prototype" className="btn btn-primary">
-              <Play size={18} /> Coba Prototype (33 Layar)
+              <Play size={18} /> Coba Prototype (34 Layar)
             </a>
             <a
               href={buildFigmaDesignUrl(FIGMA_FILES.uikit, '0-1')}

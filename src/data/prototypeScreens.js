@@ -155,19 +155,19 @@ const rawPrototypeScreens = [
     role: 'Pembeli',
     image: '/assets/prototype/08-detail-lapak.png',
     description:
-      'Halaman informasi lengkap lapak: status buka, rating, lokasi peta, catatan penjual (QRIS & uang kembalian), katalog menu beserta rasa, serta aksi Rute, Jadwal, Check-in, dan Ulasan.',
+      'Halaman informasi lengkap lapak: status buka, rating, lokasi peta, catatan penjual (uang kembalian), katalog menu beserta rasa, serta aksi Rute, Jadwal, Check-in, tombol Info QRIS & Pembayaran, dan Ulasan.',
     designDecision:
-      'Kotak kuning "Catatan penjual" ditempatkan tepat di atas daftar menu untuk menjawab kendala kembalian tunai 100rb dan terhubung ke layar Info QRIS & Pembayaran (28).',
+      'Kotak kuning "Catatan penjual" dipertahankan sebagai informasi non-interaktif di atas daftar menu, sedangkan navigasi pembayaran QRIS dipindahkan ke tombol khusus Info QRIS & Pembayaran di bagian bawah.',
     hotspots: [
       { x: 3.2, y: 6.1, w: 10, h: 4.6, target: '06', label: 'Kembali ke Beranda' },
       { x: 84, y: 6.1, w: 12, h: 4.6, target: '13', label: 'Simpan ke Favorit' },
       { x: 23, y: 12, w: 26, h: 4.5, target: '09', label: 'Badge Rating & Ulasan' },
       { x: 75, y: 12, w: 21, h: 4.8, target: '11', label: 'Tombol Rute ke Lokasi' },
       { x: 4, y: 18, w: 92, h: 14, target: '07', label: 'Mini-Peta Lapak (Peta Penuh)' },
-      { x: 4, y: 33, w: 92, h: 7.5, target: '28', label: 'Catatan Penjual & Info QRIS Pembayaran' },
-      { x: 4, y: 73.5, w: 45, h: 6.2, target: '10', label: 'Tombol Jadwal Mingguan' },
-      { x: 51, y: 73.5, w: 45, h: 6.2, target: '15', label: 'Tombol Check-in Lokasi' },
-      { x: 4, y: 80.5, w: 92, h: 6, target: '09', label: 'Tombol Tulis Ulasan' },
+      { x: 4, y: 70.7, w: 45, h: 5.3, target: '10', label: 'Tombol Jadwal Mingguan' },
+      { x: 51, y: 70.7, w: 45, h: 5.3, target: '15', label: 'Tombol Check-in Lokasi' },
+      { x: 4, y: 76.9, w: 92, h: 5.3, target: '28', label: 'Tombol Info QRIS & Pembayaran (28)' },
+      { x: 4, y: 83.1, w: 92, h: 5.3, target: '09', label: 'Tombol Tulis Ulasan' },
       ...pembeliNavbar,
     ],
   },
@@ -532,7 +532,7 @@ const rawPrototypeScreens = [
       'Chip QRIS/Tunai membantu menjawab HMW 2 agar calon pembeli tahu sejak awal apakah penjual menerima pembayaran non-tunai.',
     hotspots: [
       { x: 3.2, y: 6.1, w: 10, h: 4.6, target: '20', label: 'Kembali ke Profil Penjual' },
-      { x: 4.1, y: 56, w: 25, h: 4.5, target: '28', label: 'Lihat Tampilan QRIS Lapak (28)' },
+      { x: 4.1, y: 56, w: 25, h: 4.5, target: '33', label: 'Kelola QRIS Lapak Penjual (33)' },
       { x: 4.1, y: 62.3, w: 91.7, h: 6.7, target: '25', label: 'Ubah Titik Koordinat Peta (25)' },
       {
         x: 4.1,
@@ -616,7 +616,7 @@ const rawPrototypeScreens = [
       'Menghadirkan gagasan HMW 5 ("Mode Libur karena Cuaca" & "Pengingat baterai gerobak") langsung ke kontrol profil penjual.',
     hotspots: [
       { x: 3.2, y: 6.1, w: 10, h: 4.6, target: '20', label: 'Kembali ke Profil Penjual' },
-      { x: 4.1, y: 52.9, w: 91.7, h: 6.1, target: '28', label: 'Info QRIS & pembayaran lapak (28)' },
+      { x: 4.1, y: 52.9, w: 91.7, h: 6.1, target: '33', label: 'Kelola QRIS & pembayaran lapak (33)' },
       { x: 4.1, y: 59.0, w: 91.7, h: 6.1, target: '21', label: 'Ubah kata sandi akun (21)' },
       { x: 4.1, y: 65.1, w: 91.7, h: 6.1, target: '19', label: 'Pusat bantuan UMKM Kopi Link (19)' },
       {
@@ -675,6 +675,25 @@ const rawPrototypeScreens = [
       ...penjualNavbar,
     ],
   },
+  {
+    id: '33',
+    title: 'Kelola QRIS Lapak',
+    role: 'Penjual',
+    image: '/assets/prototype/33-kelola-qris-lapak.png',
+    description:
+      'Halaman khusus Penjual untuk mengelola QRIS statis lapak (unduh/tampilkan QRIS layar penuh), mengaktifkan metode QRIS/Tunai, serta mengatur catatan kembalian dan unggah gambar QRIS baru.',
+    designDecision:
+      'Memisahkan layar pengelolaan QRIS Penjual dari layar pembayaran Pembeli (28) agar alur peran tetap terisolasi dan merchant memiliki kontrol penuh atas QRIS lapaknya.',
+    hotspots: [
+      { x: 3.2, y: 6.1, w: 10, h: 4.6, target: '30', label: 'Kembali ke Pengaturan Lapak (30)' },
+      { x: 7.7, y: 38.3, w: 40.9, h: 4.6, target: null, label: 'Unduh QRIS Statis Lapak', toast: 'Poster QRIS statis Aruna Coffee diunduh!' },
+      { x: 51.3, y: 38.3, w: 40.9, h: 4.6, target: null, label: 'Tampilkan QRIS Layar Penuh', toast: 'QRIS tampil kecerahan penuh agar mudah dipindai pembeli!' },
+      { x: 4.1, y: 61.1, w: 91.7, h: 7.5, target: '16', label: 'Ubah Catatan Tunai di Beranda Penjual (16)' },
+      { x: 4.1, y: 70.3, w: 91.7, h: 5.6, target: '26', label: 'Unggah / Ganti Gambar QRIS di Edit Profil Lapak (26)' },
+      { x: 4.1, y: 77.2, w: 91.7, h: 5.2, target: '32', label: 'Bagikan Poster & QRIS Lapak (32)' },
+      ...penjualNavbar,
+    ],
+  },
 ];
 
 export const prototypeScreens = rawPrototypeScreens.map((screen) => ({
@@ -695,7 +714,7 @@ export const guidedScenarios = [
   },
   {
     id: 'penjual',
-    label: 'Alur Lengkap Penjual (Lokasi → Katalog → Jadwal → Komunitas → Promo)',
-    steps: ['00', '01', '03', '16', '25', '17', '31', '18', '19', '29', '20', '26', '30', '32'],
+    label: 'Alur Lengkap Penjual (Lokasi → Katalog → Jadwal → Pengaturan → QRIS → Promo)',
+    steps: ['00', '01', '03', '16', '25', '17', '31', '18', '19', '29', '20', '26', '30', '33', '32'],
   },
 ];

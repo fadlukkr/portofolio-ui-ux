@@ -17,6 +17,7 @@ import {
   Mail,
   MessageSquare,
   Navigation,
+  QrCode,
   Search,
   Send,
   Settings,
@@ -112,7 +113,7 @@ const initialDiscussionReplies = [
 ];
 
 const PEMBELI_NAV_IDS = new Set(['06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '22', '23', '24', '27', '28']);
-const PENJUAL_NAV_IDS = new Set(['16', '17', '18', '19', '20', '25', '26', '29', '30', '31', '32']);
+const PENJUAL_NAV_IDS = new Set(['16', '17', '18', '19', '20', '25', '26', '29', '30', '31', '32', '33']);
 
 const initialMenus = [
   { id: 'm1', name: 'Butterscotch', flavors: ['manis', 'creamy'], price: 'Rp15rb', isNew: false, variant: 'caramel' },
@@ -884,20 +885,12 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
             onToggleExpand={() => go('07')}
           />
 
-          <button
-            type="button"
-            className="kl-note-box kl-card-click"
-            style={{ margin: '10px 0', alignItems: 'center', justifyContent: 'space-between' }}
-            onClick={() => go('28')}
-          >
-            <span style={{ display: 'flex', alignItems: 'flex-start', gap: '7px' }}>
-              <Tag size={14} color="#78510C" style={{ flexShrink: 0, marginTop: '1px' }} />
-              <span>
-                <strong>Catatan penjual:</strong> {sellerNote}
-              </span>
+          <div className="kl-note-box" style={{ margin: '10px 0' }}>
+            <Tag size={14} color="#78510C" style={{ flexShrink: 0, marginTop: '1px' }} />
+            <span>
+              <strong>Catatan penjual:</strong> {sellerNote}
             </span>
-            <span style={{ fontSize: '10px', fontWeight: 800, color: '#8A5530', whiteSpace: 'nowrap' }}>QRIS &gt;</span>
-          </button>
+          </div>
 
           <div className="kl-section-row" style={{ marginTop: '6px' }}>
             <span className="kl-section-title">Daftar menu</span>
@@ -933,6 +926,27 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
               <CheckCircle2 size={14} /> Check-in
             </button>
           </div>
+
+          <button
+            type="button"
+            className="kl-btn"
+            style={{
+              height: '36px',
+              fontSize: '12px',
+              marginBottom: '8px',
+              background: '#E3F2E8',
+              borderColor: '#2E7D4F',
+              color: '#2E7D4F',
+              justifyContent: 'space-between',
+              padding: '0 12px',
+            }}
+            onClick={() => go('28')}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <QrCode size={14} /> Info QRIS &amp; Pembayaran
+            </span>
+            <ChevronRight size={14} />
+          </button>
 
           <button type="button" className="kl-btn kl-btn-primary" style={{ height: '36px', fontSize: '12px' }} onClick={() => go('09')}>
             Tulis ulasan
@@ -2186,7 +2200,7 @@ export default function MobilePrototypeApp({ screenId = '00', onNavigate, onToas
         ? '18'
         : screenId === '19' || screenId === '29'
           ? '19'
-          : screenId === '20' || screenId === '26' || screenId === '30' || screenId === '32'
+          : screenId === '20' || screenId === '26' || screenId === '30' || screenId === '32' || screenId === '33'
             ? '20'
             : '16';
 

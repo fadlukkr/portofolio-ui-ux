@@ -9,7 +9,7 @@ export const projectMeta = {
   cards: [
     {
       label: 'Metode & Ruang Lingkup',
-      value: 'Design Thinking · 33 Layar Mobile',
+      value: 'Design Thinking · 34 Layar Mobile',
       bg: '#F3ECE4',
       color: '#8A5530',
       icon: 'compass',
@@ -642,7 +642,7 @@ export const testingData = {
   methods: [
     {
       label: 'Jenis Evaluasi',
-      value: 'Audit Desain & Grafik Prototype (33 Layar · 273 Interaksi Figma) + Skenario Moderated Usability Testing (UT) & SUS',
+      value: 'Audit Desain & Grafik Prototype (34 Layar · 278 Interaksi Figma) + Skenario Moderated Usability Testing (UT) & SUS',
     },
     {
       label: 'Target Responden UT',
@@ -689,15 +689,15 @@ export const testingData = {
     {
       id: 'T5',
       role: 'Penjual',
-      task: 'Mengubah status & lokasi mangkal, kelola katalog menu, jadwal, forum diskusi, & bagikan poster promo',
-      route: '03 → 16 → 25 → 17 → 31 → 18 → 19 → 29 → 20 → 32',
-      successMetric: 'Seluruh 5 tab navbar penjual & 6 layar sekunder/HMW berjalan tanpa tautan buntu.',
+      task: 'Mengubah status & lokasi mangkal, kelola katalog menu, jadwal, kelola QRIS lapak, forum diskusi, & bagikan poster promo',
+      route: '03 → 16 → 25 → 17 → 31 → 18 → 30 → 33 → 32',
+      successMetric: 'Seluruh 5 tab navbar penjual (ikon cangkir kopi) & layar khusus QRIS Penjual (33) berjalan terisolasi tanpa tautan buntu.',
       status: 'Audit Lolos · Siap Uji Lapangan',
     },
   ],
   auditFindings: [
     {
-      question: 'Mengapa dilakukan audit lintas 33 layar & 273 interaksi prototype sebelum uji lapangan?',
+      question: 'Mengapa dilakukan audit lintas 34 layar & 278 interaksi prototype sebelum uji lapangan?',
       answer:
         'Audit awal menemukan 836 selisih warna tipis, inkonsistensi rating antar layar, serta beberapa tombol navbar/kembali yang area sentuhnya hanya menempel di ikon vektor kecil. Seluruh isu tersebut telah diseragamkan agar peserta uji tidak terkendala teknis navigasi.',
     },
@@ -723,25 +723,25 @@ export const testingData = {
         'Seluruh data diseragamkan (More Coffee 4,9 · 777 m, Aruna Coffee 4,8 · #2, Teman Coffee 4,7), field Nama lapak terpasang di Layar 05, & seluruh 9 polish layout tuntas.',
     },
     {
-      title: '3. Ekspansi 12 Layar IA/HMW & Audit 273 Interaksi Navbar (Selesai)',
+      title: '3. Ekspansi 13 Layar IA/HMW, Pemisahan QRIS Penjual & Audit 278 Interaksi Navbar (Selesai)',
       before:
-        'Prototipe masih terbatas di 21 layar tanpa layar Lupa Password, Edit Profil, Riwayat, QRIS, Pengaturan, Poster Promo, dan tab navbar sub-layar belum tersambung penuh.',
+        'Prototipe awal masih terbatas di 21 layar tanpa layar sekunder IA/HMW, ikon navbar Menu masih berupa peta, serta halaman QRIS Penjual belum dipisah dari layar Pembeli.',
       after:
-        'Bertambah menjadi 33 layar hi-fi (21–32), hotspot navbar penuh di 26 layar navbar, serta 273 interaksi prototype lolos audit graf 100% (33/33 layar terjangkau dari Flow 1, 0 broken link).',
+        'Bertambah menjadi 34 layar hi-fi (21–33) termasuk halaman Kelola QRIS Lapak khusus Penjual (33), tombol Info QRIS terdedikasi di Detail Lapak (08), ikon Menu cangkir kopi, serta 278 interaksi prototype lolos audit graf 100% (34/34 layar terjangkau dari Flow 1, 0 broken link).',
     },
   ],
   conclusion: {
     summary:
-      'Perancangan Kopi Link menghasilkan ekosistem prototipe lengkap 33 layar (273 interaksi Figma) yang menyatukan dua sisi pasar kopi keliling di Kota Madiun: penemuan lokasi/QRIS real-time bagi pembeli serta manajemen lokasi, katalog, komunitas, dan promosi bagi penjual.',
+      'Perancangan Kopi Link menghasilkan ekosistem prototipe lengkap 34 layar (278 interaksi Figma) yang menyatukan dua sisi pasar kopi keliling di Kota Madiun: penemuan lokasi/QRIS real-time bagi pembeli serta manajemen lokasi, katalog, QRIS merchant, komunitas, dan promosi bagi penjual.',
     changedDecision: {
       title: 'Satu Keputusan Desain yang Berubah Selama Proses',
       before:
         'Pada Sketsa 3 awal, kontrol penjual (status Buka/Tutup/Pindah, tambah menu, dan jadwal) sempat diletakkan tercampur bersama daftar lapak pembeli dalam satu aplikasi navigasi yang sama.',
       after:
-        'Pada arsitektur final 33 layar hi-fi, peran dipisahkan langsung sejak layar Autentikasi: Pembeli mendapatkan 4 tab (Beranda, Favorit, Peringkat, Profil), sedangkan Penjual mendapatkan 5 tab khusus (Beranda, Menu, Jadwal, Komunitas, Profil) agar kognisi tiap pengguna tetap fokus.',
+        'Pada arsitektur final 34 layar hi-fi, peran dipisahkan langsung sejak layar Autentikasi (termasuk pemisahan layar QRIS Pembeli 28 vs QRIS Merchant Penjual 33): Pembeli mendapatkan 4 tab (Beranda, Favorit, Peringkat, Profil), sedangkan Penjual mendapatkan 5 tab khusus (Beranda, Menu, Jadwal, Komunitas, Profil) agar kognisi tiap pengguna tetap fokus.',
     },
     nextSteps: [
-      'Menyelesaikan polish 9 detail tata letak UI Kit serta menambahkan 12 layar sekunder IA & HMW (Layar 21–32) + audit 273 interaksi navbar (Sudah Selesai).',
+      'Menyelesaikan polish 9 detail tata letak UI Kit, menambahkan 13 layar sekunder IA & HMW (Layar 21–33), serta audit 278 interaksi navbar & tombol QRIS terpisah (Sudah Selesai).',
       'Melaksanakan sesi Moderated Usability Testing dan perhitungan skor SUS di lapangan dengan dokumentasi foto berprivasi (wajah disamarkan).',
       'Mengintegrasikan hasil skor SUS & catatan iterasi pengguna akhir ke bagian Evaluasi Uji Lapangan.',
     ],

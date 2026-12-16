@@ -336,7 +336,7 @@ export default function DefineSection() {
             <span className="card-eyebrow">Prioritas Masalah</span>
             <p style={{ fontSize: '0.98rem', color: '#5C534D', marginBottom: '1rem' }}>
               Kami memprioritaskan fitur berdampak tertinggi (Highest Impact) yang langsung menjawab kendala lokasi berpindah
-              dan katalog menu sebelum memperluasnya menjadi 33 layar prototipe lengkap.
+              dan katalog menu sebelum memperluasnya menjadi 34 layar prototipe lengkap.
             </p>
             <div style={{ fontWeight: 800, marginBottom: '0.75rem', fontSize: '1rem' }}>Top Priorities:</div>
             <div className="grid-3">
