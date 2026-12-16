@@ -55,6 +55,7 @@ export default function App() {
   };
 
   const bgVariant = theme === 'dark' ? 'dark' : theme === 'light' ? 'light' : 'kopi-light';
+  const stageBgVariant = theme === 'light' ? 'light' : 'dark';
 
   return (
     <div>
@@ -66,8 +67,11 @@ export default function App() {
       <InteractiveBackground variant={bgVariant} fixed />
       <Navbar theme={theme} onChangeTheme={setTheme} />
       <main className="site-main">
-        <OpeningCover theme={theme} />
-        <HeroSection theme={theme} onSelectScreen={setActiveProtoScreen} />
+        <div className="opening-hero-stage">
+          <InteractiveBackground variant={stageBgVariant} />
+          <OpeningCover theme={theme} />
+          <HeroSection theme={theme} onSelectScreen={setActiveProtoScreen} />
+        </div>
         <OverviewSection theme={theme} />
         <EmpathizeSection />
         <DefineSection />

@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
-import InteractiveBackground from './InteractiveBackground';
 
 export default function OpeningCover({ theme = 'kopi' }) {
   const trackRef = useRef(null);
@@ -12,6 +11,7 @@ export default function OpeningCover({ theme = 'kopi' }) {
     const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     if (motionQuery?.matches) {
       el.style.setProperty('--p', '0');
+      el.dataset.cueHidden = 'false';
       return undefined;
     }
 
@@ -23,6 +23,7 @@ export default function OpeningCover({ theme = 'kopi' }) {
       const runway = Math.max(1, el.offsetHeight - window.innerHeight);
       const p = Math.min(1, Math.max(0, -rect.top / runway));
       el.style.setProperty('--p', p.toFixed(4));
+      el.dataset.cueHidden = p > 0.35 ? 'true' : 'false';
     };
 
     const scheduleUpdate = () => {
@@ -53,13 +54,12 @@ export default function OpeningCover({ theme = 'kopi' }) {
       ref={trackRef}
       className="opening-cover-track"
       style={{ '--p': '0' }}
+      data-cue-hidden="false"
       aria-label="Sampul pembuka portofolio Kopi Link"
     >
       <div className="opening-cover-sticky">
         <div className="opening-cover-panel">
-          <InteractiveBackground variant={isLightMode ? 'light' : 'dark'} />
           <div className="opening-cover-glow" aria-hidden="true" />
-          <div className="opening-cover-dots" aria-hidden="true" />
 
           <div className="opening-cover-content">
             <div className="opening-cover-emblem" aria-hidden="true">

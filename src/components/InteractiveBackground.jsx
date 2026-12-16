@@ -57,7 +57,7 @@ function rgba(rgb, alpha) {
 
 function createParticles(width, height, palette) {
   const isNarrow = width < 640;
-  const maxCount = isNarrow ? 22 : 54;
+  const maxCount = isNarrow ? 22 : height > 1400 ? 72 : 54;
   const minCount = isNarrow ? 14 : 26;
   const count = Math.max(minCount, Math.min(maxCount, Math.round((width * height) / 28000)));
   const [minA, maxA] = palette.baseAlphaRange;
