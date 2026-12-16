@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import {
   BatteryFull,
   CalendarDays,
+  Coffee,
   Heart,
   Home,
-  Map as MapIcon,
   Maximize2,
   Minimize2,
   Trophy,
@@ -318,7 +318,7 @@ export function PembeliBottomNav({ activeTab, onNavigate }) {
 export function PenjualBottomNav({ activeTab, onNavigate }) {
   const tabs = [
     { id: '16', label: 'Beranda', icon: Home },
-    { id: '17', label: 'Menu', icon: MapIcon },
+    { id: '17', label: 'Menu', icon: Coffee },
     { id: '18', label: 'Jadwal', icon: CalendarDays },
     { id: '19', label: 'Komunitas', icon: Users },
     { id: '20', label: 'Profil', icon: User },
