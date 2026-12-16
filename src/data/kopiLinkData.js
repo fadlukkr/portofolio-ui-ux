@@ -414,7 +414,7 @@ export const defineData = {
   ],
   competitiveAnalysis: {
     note: 'Catatan audit: Data rating Google Play pada tabel sumber masih ditandai untuk verifikasi terpisah sehingga pada portofolio ini difokuskan pada perbandingan fungsional Produk, Layanan, Harga, Keunggulan, dan Kelemahan.',
-    competitors: ['GoFood (Gojek)', 'GrabFood (Grab)', 'ShopeeFood (Shopee)', 'Kopi Link (Solusi Kami)'],
+    competitors: ['GoFood (Gojek)', 'GrabFood (Grab)', 'ShopeeFood (Shopee)', 'Kopi Link (Solusi Dirancang)'],
     rows: [
       {
         criterion: 'Produk',
@@ -748,16 +748,17 @@ export const testingData = {
   },
 };
 
-export const teamProfile = {
-  title: 'Tim Kopi Link',
-  subtitle: 'Studi Kasus Perancangan UI & UX · Kota Madiun',
+export const creatorProfile = {
+  name: 'Firdaus Ilham Fadhlurrahman',
+  nim: '254311047',
+  kelas: '3B',
+  subtitle: 'Proyek Pribadi · Mata Kuliah Perancangan UI & UX (Semester 3)',
   description:
-    'Dikembangkan sebagai proyek studi kasus mata kuliah Perancangan UI & UX (Semester 3) untuk mendukung visibilitas digital pelaku UMKM kopi keliling di Kota Madiun.',
-  members: [
-    { initial: 'D', name: 'Daus', role: 'Riset Lapangan & Observasi N1' },
-    { initial: 'W', name: 'Wahid', role: 'Riset Lapangan & Observasi N2' },
-    { initial: 'V', name: 'Varrel', role: 'Riset Lapangan & Observasi N3' },
-    { initial: 'N', name: 'Naufal', role: 'Riset Lapangan & Observasi N4' },
+    'Dirancang secara mandiri sebagai studi kasus pribadi Perancangan UI & UX untuk mendukung visibilitas digital pelaku UMKM kopi keliling di Kota Madiun.',
+  details: [
+    { label: 'Nama', value: 'Firdaus Ilham Fadhlurrahman' },
+    { label: 'NIM', value: '254311047' },
+    { label: 'Kelas', value: '3B' },
   ],
   githubUrl: 'https://github.com/fadlukkr/portofolio-ui-ux',
 };

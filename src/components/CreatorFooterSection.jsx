@@ -1,18 +1,18 @@
 import { Heart, Layers, Play } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import Reveal from './Reveal';
-import { teamProfile } from '../data/kopiLinkData';
+import { creatorProfile } from '../data/kopiLinkData';
 import { buildFigmaDesignUrl, FIGMA_FILES } from '../data/figmaLinks';
 
 export default function CreatorFooterSection() {
   return (
     <>
-      {/* Section 9: Creator / Team Profile */}
+      {/* Section 9: Creator / Personal Project Profile */}
       <section id="creator" className="section creator-section">
         <div className="container">
           <Reveal>
             <div className="section-header" style={{ marginBottom: '2.5rem' }}>
-              <span className="section-kicker">Tim Perancang</span>
+              <span className="section-kicker">Profil Proyek</span>
               <h2 className="section-title">Creator Profile</h2>
             </div>
 
@@ -21,48 +21,41 @@ export default function CreatorFooterSection() {
                 <BrandLogo variant="light" size="sm" />
               </div>
 
-              <h3 style={{ fontSize: '1.9rem', color: '#2A180B' }}>{teamProfile.title}</h3>
-              <p style={{ fontSize: '1.05rem', color: '#8A5530', fontWeight: 700, marginTop: '0.25rem' }}>
-                {teamProfile.subtitle}
+              <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 1.95rem)', color: '#1E1109' }}>
+                {creatorProfile.name}
+              </h3>
+              <p style={{ fontSize: '1.02rem', color: '#8A5530', fontWeight: 700, marginTop: '0.3rem' }}>
+                {creatorProfile.subtitle}
               </p>
               <p style={{ maxWidth: '600px', margin: '0.85rem auto 1.75rem', color: '#5C534D', fontSize: '0.96rem' }}>
-                {teamProfile.description}
+                {creatorProfile.description}
               </p>
 
-              <div className="grid-4" style={{ gap: '0.9rem', textAlign: 'left' }}>
-                {teamProfile.members.map((member) => (
+              <div className="grid-3" style={{ gap: '0.9rem' }}>
+                {creatorProfile.details.map((item) => (
                   <div
-                    key={member.name}
+                    key={item.label}
                     style={{
-                      background: '#FAF7F4',
-                      border: '1px solid #DDD6CF',
-                      borderRadius: '14px',
-                      padding: '0.9rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.75rem',
+                      background: '#FAF8F5',
+                      border: '1px solid rgba(42, 24, 11, 0.08)',
+                      borderRadius: '16px',
+                      padding: '1rem',
+                      textAlign: 'center',
                     }}
                   >
-                    <span
+                    <div
                       style={{
-                        width: '38px',
-                        height: '38px',
-                        borderRadius: '50%',
-                        background: '#8A5530',
-                        color: '#FFFFFF',
-                        fontWeight: 800,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
+                        fontSize: '0.74rem',
+                        fontWeight: 700,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.08em',
+                        color: '#7D746D',
+                        marginBottom: '0.25rem',
                       }}
                     >
-                      {member.initial}
-                    </span>
-                    <div>
-                      <div style={{ fontWeight: 800, fontSize: '0.96rem', color: '#2A180B' }}>{member.name}</div>
-                      <div style={{ fontSize: '0.78rem', color: '#5C534D' }}>{member.role}</div>
+                      {item.label}
                     </div>
+                    <div style={{ fontWeight: 800, fontSize: '0.98rem', color: '#1E1109' }}>{item.value}</div>
                   </div>
                 ))}
               </div>
@@ -86,11 +79,11 @@ export default function CreatorFooterSection() {
                   </svg>
                 </a>
                 <a
-                  href={teamProfile.githubUrl}
+                  href={creatorProfile.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="social-circle"
-                  style={{ background: '#2A180B' }}
+                  style={{ background: '#1E1109' }}
                   aria-label="Repositori GitHub Kopi Link"
                   title="GitHub Repository"
                 >
@@ -134,7 +127,7 @@ export default function CreatorFooterSection() {
               style={{ display: 'inline', verticalAlign: '-2px', margin: '0 2px' }}
               aria-hidden="true"
             />{' '}
-            by Tim Kopi Link · Perancangan UI &amp; UX Kota Madiun
+            by {creatorProfile.name} ({creatorProfile.nim} · Kelas {creatorProfile.kelas}) · Perancangan UI &amp; UX
           </p>
         </div>
         <div className="footer-watermark" aria-hidden="true">
