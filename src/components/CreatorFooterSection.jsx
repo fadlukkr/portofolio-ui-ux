@@ -12,6 +12,7 @@ export default function CreatorFooterSection() {
         <div className="container">
           <Reveal>
             <div className="section-header" style={{ marginBottom: '2.5rem' }}>
+              <span className="section-kicker">Tim Perancang</span>
               <h2 className="section-title">Creator Profile</h2>
             </div>
 

@@ -12,12 +12,17 @@ const navLinks = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('');
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      setScrollProgress(pct);
 
       const scrollPos = window.scrollY + 180;
       let current = '';
@@ -41,52 +46,61 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Navigasi utama">
-      <div className="container navbar-inner">
-        <button
-          type="button"
-          className="navbar-brand"
-          onClick={scrollToTop}
-          aria-label="Kembali ke atas halaman Kopi Link"
-        >
-          <BrandLogo variant={scrolled ? 'dark' : 'light'} size="sm" />
-        </button>
+    <>
+      <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
+      <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Navigasi utama">
+        <div className="navbar-shell">
+          <div className="navbar-inner">
+            <button
+              type="button"
+              className="navbar-brand"
+              onClick={scrollToTop}
+              aria-label="Kembali ke atas halaman Kopi Link"
+            >
+              <BrandLogo variant={scrolled ? 'dark' : 'light'} size="sm" />
+            </button>
 
-        <div className="navbar-links">
+            <div className="navbar-links">
+              {navLinks.map((link) => (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  className={`nav-link ${activeId === link.id ? 'active' : ''}`}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+
+            <a href="#prototype" className="nav-cta">
+              Prototype
+            </a>
+
+            <button
+              type="button"
+              className="nav-toggle"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </div>
+
+        <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={link.href}
-              className={`nav-link ${activeId === link.id ? 'active' : ''}`}
+              className={activeId === link.id ? 'active' : ''}
+              onClick={() => setMenuOpen(false)}
             >
               {link.label}
             </a>
           ))}
         </div>
-
-        <button
-          type="button"
-          className="nav-toggle"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label={menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
-
-      <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
-        {navLinks.map((link) => (
-          <a
-            key={link.id}
-            href={link.href}
-            className={activeId === link.id ? 'active' : ''}
-            onClick={() => setMenuOpen(false)}
-          >
-            {link.label}
-          </a>
-        ))}
-      </div>
-    </nav>
+      </nav>
+    </>
   );
 }

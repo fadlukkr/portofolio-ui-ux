@@ -18,7 +18,8 @@ export default function DefineSection() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <h2 className="section-title">2. Define</h2>
+            <span className="section-kicker">02 · Define</span>
+            <h2 className="section-title">Define</h2>
             <p className="section-subtitle">
               Mengelompokkan temuan wawancara dan observasi menjadi Affinity Diagram, User Persona, User Journey Map,
               Competitive Analysis, dan Problem Statement langsung dari papan Figma Koplink.

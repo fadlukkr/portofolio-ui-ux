@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { ExternalLink, Play } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import MobilePrototypeApp from './prototype/MobilePrototypeApp';
@@ -14,16 +13,6 @@ const heroMockups = [
 ];
 
 export default function HeroSection({ onSelectScreen }) {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(Math.min(window.scrollY, 600));
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   const handlePreviewClick = (screenId) => {
     if (onSelectScreen) onSelectScreen(screenId);
     const protoEl = document.getElementById('prototype');
@@ -34,20 +23,12 @@ export default function HeroSection({ onSelectScreen }) {
 
   return (
     <section id="hero" className="hero">
-      <div
-        className="hero-blob hero-blob-top"
-        style={{ transform: `translateY(${scrollY * 0.16}px)` }}
-        aria-hidden="true"
-      />
-      <div
-        className="hero-blob hero-blob-bottom"
-        style={{ transform: `translateY(${-scrollY * 0.12}px)` }}
-        aria-hidden="true"
-      />
-
       <div className="container">
         <div className="hero-content">
-          <span className="hero-eyebrow">UI/UX Case Study · Kota Madiun · Design Thinking</span>
+          <span className="hero-eyebrow">
+            <span className="hero-eyebrow-dot" aria-hidden="true" />
+            UI/UX Case Study · Kota Madiun · Design Thinking
+          </span>
 
           <div className="hero-logo-wrap">
             <BrandLogo variant="light" size="lg" />
@@ -57,7 +38,7 @@ export default function HeroSection({ onSelectScreen }) {
 
           <div className="hero-actions">
             <a href="#prototype" className="btn btn-primary">
-              <Play size={18} /> Coba Prototype (34 Layar)
+              <Play size={17} /> Coba Prototype (34 Layar)
             </a>
             <a
               href={buildFigmaDesignUrl(FIGMA_FILES.uikit, '0-1')}
@@ -65,8 +46,26 @@ export default function HeroSection({ onSelectScreen }) {
               rel="noopener noreferrer"
               className="btn btn-glass"
             >
-              Kunjungi Projek di Figma <ExternalLink size={17} />
+              Kunjungi Projek di Figma <ExternalLink size={16} />
             </a>
+          </div>
+
+          <div className="hero-metrics" aria-label="Ringkasan metrik desain Kopi Link">
+            <span>
+              <strong>34</strong> Layar Hi-Fi
+            </span>
+            <span className="hero-metric-sep" aria-hidden="true" />
+            <span>
+              <strong>278</strong> Interaksi Prototype
+            </span>
+            <span className="hero-metric-sep" aria-hidden="true" />
+            <span>
+              <strong>2 Peran</strong> Pembeli &amp; Penjual
+            </span>
+            <span className="hero-metric-sep" aria-hidden="true" />
+            <span>
+              <strong>3</strong> Live File Figma
+            </span>
           </div>
         </div>
 
@@ -80,9 +79,11 @@ export default function HeroSection({ onSelectScreen }) {
               title={`Buka ${item.label} di Prototype Interaktif`}
             >
               <div className="hero-phone-bezel">
-                <ScaledPhonePreview>
-                  <MobilePrototypeApp screenId={item.id} previewOnly />
-                </ScaledPhonePreview>
+                <div className="hero-phone-inner">
+                  <ScaledPhonePreview>
+                    <MobilePrototypeApp screenId={item.id} previewOnly />
+                  </ScaledPhonePreview>
+                </div>
               </div>
               <span className="hero-phone-label">{item.label}</span>
             </button>

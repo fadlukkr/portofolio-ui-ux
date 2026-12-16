@@ -39,8 +39,9 @@ export default function OverviewSection() {
         <div className="container">
           <Reveal>
             <div className="overview-intro">
+              <span className="section-kicker">Project Overview</span>
               <h2 className="display-heading">
-                Temukan, Kunjungi, <span className="text-highlight">Nikmati.</span>
+                Temukan, Kunjungi, <span className="text-highlight serif-accent">Nikmati.</span>
               </h2>
               <p className="overview-copy">{projectMeta.overviewCopy}</p>
             </div>
@@ -92,9 +93,10 @@ export default function OverviewSection() {
           <div className="why-grid">
             <Reveal>
               <div className="why-narrative">
+                <span className="section-kicker">Latar Belakang</span>
                 <h2 className="display-heading" style={{ color: '#FFFFFF' }}>
                   {whyKopiLink.title}{' '}
-                  <span className="text-highlight">{whyKopiLink.highlight}</span>
+                  <span className="text-highlight serif-accent">{whyKopiLink.highlight}</span>
                 </h2>
                 {whyKopiLink.paragraphs.map((text, index) => (
                   <p key={index}>{text}</p>

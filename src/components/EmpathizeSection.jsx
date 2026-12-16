@@ -18,7 +18,8 @@ export default function EmpathizeSection() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <h2 className="section-title">1. Empathize</h2>
+            <span className="section-kicker">01 · Empathize</span>
+            <h2 className="section-title">Empathize</h2>
             <p className="section-subtitle">
               Memahami keseharian empat pemilik dan penjaga usaha kopi keliling di Kota Madiun melalui papan wawancara
               dan observasi lapangan yang terhubung langsung ke Figma, disertai ringkasan data terstruktur.

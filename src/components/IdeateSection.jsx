@@ -36,7 +36,8 @@ export default function IdeateSection({ onOpenLightbox }) {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <h2 className="section-title">3. Ideate</h2>
+            <span className="section-kicker">03 · Ideate</span>
+            <h2 className="section-title">Ideate</h2>
             <p className="section-subtitle">
               Seluruh artefak perancangan—HMW 1–5, Prioritization Idea, Mid-Fi Wireflow, Flowchart, hingga UI Kit
               terbaru—terhubung langsung dengan ketiga proyek Figma sumber.

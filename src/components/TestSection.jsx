@@ -8,7 +8,8 @@ export default function TestSection() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <h2 className="section-title">5. Test & Evaluasi</h2>
+            <span className="section-kicker">05 · Test &amp; Evaluasi</span>
+            <h2 className="section-title">Test &amp; Evaluasi</h2>
             <p className="section-subtitle">
               Audit kualitas lintas 34 layar, 278 interaksi prototype &amp; UI Kit sebelum uji lapangan, disertai 5 skenario
               tugas Usability Testing untuk memvalidasi alur Pembeli dan Penjual secara objektif.

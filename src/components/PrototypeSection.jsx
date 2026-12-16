@@ -91,11 +91,12 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
       <div className="container">
         <Reveal>
           <div className="section-header" style={{ marginBottom: '2.25rem' }}>
-            <h2 className="section-title">4. Prototype</h2>
+            <span className="section-kicker">04 · Prototype</span>
+            <h2 className="section-title">Interactive Prototype</h2>
             <p className="section-subtitle">
-              34 layar interaktif beresolusi 440×956 (278 interaksi prototype Figma) yang mengikuti token{' '}
-              <span className="text-highlight">UI Kit Kopi Link</span> lengkap dengan layar QRIS terpisah untuk Pembeli dan Penjual. Coba mode{' '}
-              <strong>UI Redesign Interaktif</strong>, <strong>Figma Live Prototype</strong>, maupun{' '}
+              34 layar interaktif (278 interaksi prototype Figma) mengikuti token{' '}
+              <span className="text-highlight">UI Kit Kopi Link</span> dengan layar QRIS terpisah untuk Pembeli dan
+              Penjual. Jelajahi <strong>UI Interaktif</strong>, <strong>Figma Live</strong>, atau{' '}
               <strong>PNG Asli Figma</strong>.
             </p>
           </div>
@@ -382,18 +383,18 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
                 {protoMode === 'redesign' && (
                   <div
                     style={{
-                      background: 'rgba(46, 125, 79, 0.22)',
-                      border: '1px solid rgba(227, 242, 232, 0.28)',
-                      borderRadius: '12px',
-                      padding: '0.75rem 1rem',
+                      background: 'rgba(46, 125, 79, 0.16)',
+                      border: '1px solid rgba(227, 242, 232, 0.22)',
+                      borderRadius: '14px',
+                      padding: '0.8rem 1rem',
                       marginBottom: '1.35rem',
                       fontSize: '0.84rem',
+                      lineHeight: 1.55,
                       color: '#E3F2E8',
                     }}
                   >
-                    <strong>UI Redesign Aktif (34 Layar · 278 Interaksi):</strong> Semua tombol, navbar Pembeli/Penjual (ikon Menu cangkir kopi),
-                    form input, switch notifikasi, layar QRIS khusus Pembeli &amp; Penjual, status Buka/Tutup/Pindah, katalog menu, dan promo lapak bekerja nyata
-                    sesuai palet &amp; gaya UI Kit Kopi Link terbaru di Figma.
+                    <strong>Mode Interaktif Aktif:</strong> Tombol aksi, navbar Pembeli &amp; Penjual (ikon cangkir kopi),
+                    layar QRIS terpisah, input form, dan status lapak dapat dicoba langsung sesuai UI Kit Figma.
                   </div>
                 )}
 
