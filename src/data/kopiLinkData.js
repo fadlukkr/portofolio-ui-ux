@@ -752,6 +752,7 @@ export const creatorProfile = {
   name: 'Firdaus Ilham Fadhlurrahman',
   nim: '254311047',
   kelas: '3B',
+  avatar: '/assets/creator-profile.jpg',
   subtitle: 'Proyek Pribadi · Mata Kuliah Perancangan UI & UX (Semester 3)',
   description:
     'Dirancang secara mandiri sebagai studi kasus pribadi Perancangan UI & UX untuk mendukung visibilitas digital pelaku UMKM kopi keliling di Kota Madiun.',

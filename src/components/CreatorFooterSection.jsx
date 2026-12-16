@@ -1,5 +1,4 @@
 import { Heart, Layers, Play } from 'lucide-react';
-import BrandLogo from './BrandLogo';
 import Reveal from './Reveal';
 import { creatorProfile } from '../data/kopiLinkData';
 import { buildFigmaDesignUrl, FIGMA_FILES } from '../data/figmaLinks';
@@ -18,7 +17,12 @@ export default function CreatorFooterSection() {
 
             <div className="creator-glass">
               <div className="creator-avatar-squircle">
-                <BrandLogo variant="light" size="sm" />
+                <img
+                  src={creatorProfile.avatar}
+                  alt={creatorProfile.name}
+                  className="creator-avatar-img"
+                  loading="lazy"
+                />
               </div>
 
               <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 1.95rem)', color: '#1E1109' }}>
