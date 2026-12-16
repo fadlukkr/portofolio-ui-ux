@@ -1,4 +1,5 @@
 import { Coffee, Compass, ExternalLink, Layers, MapPin, Navigation, Users, Zap } from 'lucide-react';
+import InteractiveBackground from './InteractiveBackground';
 import Reveal from './Reveal';
 import { projectMeta, whyKopiLink } from '../data/kopiLinkData';
 import { buildFigmaDesignUrl, FIGMA_FILES } from '../data/figmaLinks';
@@ -89,6 +90,7 @@ export default function OverviewSection() {
 
       {/* Section 3: Background & Design Goals */}
       <section id="why-kopi-link" className="section section-roast">
+        <InteractiveBackground variant="dark" />
         <div className="container">
           <div className="why-grid">
             <Reveal>

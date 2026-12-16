@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import FigmaEmbed from './FigmaEmbed';
+import InteractiveBackground from './InteractiveBackground';
 import MobilePrototypeApp from './prototype/MobilePrototypeApp';
 import Reveal from './Reveal';
 import { guidedScenarios, prototypeScreens } from '../data/prototypeScreens';
@@ -88,6 +89,7 @@ export default function PrototypeSection({ activeScreenId, onSelectScreen, onOpe
 
   return (
     <section id="prototype" className="section section-dark">
+      <InteractiveBackground variant="dark" />
       <div className="container">
         <Reveal>
           <div className="section-header" style={{ marginBottom: '2.25rem' }}>

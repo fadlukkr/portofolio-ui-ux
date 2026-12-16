@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import InteractiveBackground from './components/InteractiveBackground';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import OverviewSection from './components/OverviewSection';
@@ -26,8 +27,9 @@ export default function App() {
 
   return (
     <div>
+      <InteractiveBackground variant="light" fixed />
       <Navbar />
-      <main>
+      <main className="site-main">
         <HeroSection onSelectScreen={setActiveProtoScreen} />
         <OverviewSection />
         <EmpathizeSection />

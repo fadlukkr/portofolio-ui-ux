@@ -1,5 +1,6 @@
 import { ExternalLink, Play } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import InteractiveBackground from './InteractiveBackground';
 import MobilePrototypeApp from './prototype/MobilePrototypeApp';
 import { ScaledPhonePreview } from './prototype/MobilePrototypeParts';
 import { projectMeta } from '../data/kopiLinkData';
@@ -23,6 +24,7 @@ export default function HeroSection({ onSelectScreen }) {
 
   return (
     <section id="hero" className="hero">
+      <InteractiveBackground variant="dark" />
       <div className="container">
         <div className="hero-content">
           <span className="hero-eyebrow">
